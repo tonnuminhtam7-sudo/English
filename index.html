@@ -1,0 +1,2409 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENGLISH</title>
+  <!-- Load Tailwind CSS for responsive utility layout -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter font for clean typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Core theme tokens & pastel wash ("loang loang") system */
+    :root {
+      --wash-1: #fde2e4;
+      --wash-2: #e2ece9;
+      --wash-3: #dfe7fd;
+      --wash-4: #fff1e6;
+      --surface: rgba(255, 255, 255, 0.82);
+      --surface-elevated: rgba(255, 255, 255, 0.95);
+      --ink: #1e293b;
+      --muted: #64748b;
+      --border: rgba(148, 163, 184, 0.25);
+      --accent: #6366f1;
+      --accent-soft: #eef2ff;
+    }
+
+    html.dark {
+      --surface: rgba(30, 41, 59, 0.82);
+      --surface-elevated: rgba(30, 41, 59, 0.96);
+      --ink: #f1f5f9;
+      --muted: #94a3b8;
+      --border: rgba(148, 163, 184, 0.18);
+      --accent: #818cf8;
+      --accent-soft: rgba(99, 102, 241, 0.18);
+    }
+
+    * {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background-color: var(--wash-4);
+      overflow-x: hidden;
+      transition: color 0.25s ease, background-color 0.25s ease;
+    }
+
+    /* Soft pastel loang loang (watercolor wash) backdrop */
+    .pastel-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 18%, var(--wash-1) 0%, transparent 48%),
+        radial-gradient(circle at 86% 14%, var(--wash-3) 0%, transparent 50%),
+        radial-gradient(circle at 22% 84%, var(--wash-2) 0%, transparent 52%),
+        radial-gradient(circle at 82% 80%, var(--wash-4) 0%, transparent 50%),
+        linear-gradient(135deg, var(--wash-4) 0%, var(--wash-3) 50%, var(--wash-1) 100%);
+      filter: saturate(1.05);
+      transition: background 0.35s ease, opacity 0.3s ease;
+    }
+
+    html.dark .pastel-canvas {
+      opacity: 0.34;
+      filter: saturate(0.85) brightness(0.65);
+    }
+
+    /* Glassmorphic surface panels */
+    .glass-panel {
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 1.5rem;
+      box-shadow: 0 12px 32px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    .glass-elevated {
+      background: var(--surface-elevated);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+    }
+
+    /* 3D Flashcard flip styling */
+    .perspective-stage {
+      perspective: 1400px;
+    }
+
+    .flashcard-3d {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard-3d.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .card-face-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Subtle float animation for kid-friendly mascot */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .mascot-float {
+      animation: gentleFloat 3.6s ease-in-out infinite;
+    }
+
+    /* Custom pastel swatch button */
+    .swatch-btn {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 9999px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .swatch-btn.active {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 2px;
+      transform: scale(1.1);
+    }
+
+    /* Hide scrollbars on horizontal pill strips while keeping scrollability */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-indigo-200 selection:text-indigo-950">
+  <!-- Pastel watercolor wash ("loang loang") background -->
+  <div id="pastelBackdrop" class="pastel-canvas" aria-hidden="true"></div>
+
+  <!-- Minimal Top Header Bar: Title "ENGLISH", Mascot + Swapper, Streak, Theme & Language -->
+  <header class="sticky top-0 z-30 px-3 sm:px-6 pt-3 pb-2">
+    <div class="max-w-6xl mx-auto glass-panel px-3.5 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Left: Kid-friendly Mascot (clickable to swap) + Brand Title "ENGLISH" -->
+      <div class="flex items-center gap-3">
+        <button
+          id="mascotTrigger"
+          type="button"
+          class="mascot-float w-11 h-11 rounded-2xl flex items-center justify-center bg-white/80 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700 shadow-sm hover:scale-105 transition-transform shrink-0 overflow-hidden"
+          aria-label="Mascot"
+        >
+          <span id="mascotDisplay" class="w-full h-full flex items-center justify-center"></span>
+        </button>
+        <div class="flex items-center gap-2.5">
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight">ENGLISH</h1>
+          <span
+            id="streakBadge"
+            class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-amber-100/90 text-amber-900 dark:bg-amber-900/50 dark:text-amber-200 border border-amber-200/70 dark:border-amber-700/50"
+            title="Streak"
+          >
+            <span>🔥</span>
+            <span id="streakCount">0</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Right: Pastel Swatches, Custom Color, Theme Toggle, Language Switcher -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <!-- Pre-made Pastel "Loang Loang" Swatches -->
+        <div id="swatchContainer" class="hidden md:flex items-center gap-1.5 pr-1"></div>
+
+        <!-- Custom Color Picker -->
+        <label
+          class="w-8 h-8 rounded-full flex items-center justify-center bg-white/80 dark:bg-slate-800 border border-slate-300/70 dark:border-slate-600 cursor-pointer hover:scale-105 transition-transform"
+          title="Custom Color"
+        >
+          <span class="w-4 h-4 rounded-full bg-gradient-to-tr from-pink-300 via-sky-200 to-amber-200"></span>
+          <input id="customColorInput" type="color" value="#fde2e4" class="sr-only" />
+        </label>
+
+        <!-- Light / Dark Mode Toggle -->
+        <button
+          id="themeToggleBtn"
+          type="button"
+          class="px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white/80 dark:bg-slate-800 hover:bg-white dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 transition-colors"
+          aria-label="Theme"
+        >
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <!-- Bilingual EN / VI Toggle -->
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl text-xs font-bold bg-white/85 dark:bg-slate-800 hover:bg-white dark:hover:bg-slate-700 border border-slate-200/80 dark:border-slate-700 transition-colors"
+        >
+          <span id="langLabel">EN / VI</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Primary Navigation: Flashcard Study, Practice/Test, Albums & Add/AI -->
+  <nav class="px-3 sm:px-6 pt-1 pb-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <!-- Main Mode Tabs -->
+      <div class="flex items-center gap-1.5 glass-panel p-1.5">
+        <button
+          data-tab="flashcards"
+          class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all"
+        >
+          <span data-i18n="tabFlashcards">Học Flashcard</span>
+        </button>
+        <button
+          data-tab="practice"
+          class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all"
+        >
+          <span data-i18n="tabPractice">Kiểm tra &amp; Bài tập</span>
+        </button>
+        <button
+          data-tab="albums"
+          class="nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all"
+        >
+          <span data-i18n="tabAlbums">Album &amp; Thêm từ</span>
+        </button>
+      </div>
+
+      <!-- Album / Deck Selector + Status Filter -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <select
+          id="albumSelect"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-elevated focus:outline-none focus:ring-2 focus:ring-indigo-400"
+        ></select>
+
+        <select
+          id="statusFilterSelect"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-elevated focus:outline-none focus:ring-2 focus:ring-indigo-400"
+        >
+          <option value="all" data-i18n="filterAll">Tất cả</option>
+          <option value="mastered" data-i18n="statusMastered">Thuộc</option>
+          <option value="unlearned" data-i18n="statusUnlearned">Chưa thuộc</option>
+          <option value="review" data-i18n="statusReview">Cần ôn tập</option>
+        </select>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content Area: Strictly focused on learning without extra clutter -->
+  <main class="px-3 sm:px-6 pb-10">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- ========================================================= -->
+      <!-- VIEW 1: FLASHCARD STUDY VIEW                              -->
+      <!-- ========================================================= -->
+      <section id="view-flashcards" class="space-y-4">
+        <!-- Compact Status Counters & Keyboard Hint Bar -->
+        <div class="glass-panel px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-100/80 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-200">
+              <span data-i18n="statusMastered">Thuộc</span>: <strong id="countMastered">0</strong>
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-rose-100/80 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200">
+              <span data-i18n="statusUnlearned">Chưa thuộc</span>: <strong id="countUnlearned">0</strong>
+            </span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-100/80 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200">
+              <span data-i18n="statusReview">Cần ôn tập</span>: <strong id="countReview">0</strong>
+            </span>
+          </div>
+          <div class="text-slate-500 dark:text-slate-400 hidden sm:block">
+            <span data-i18n="cardProgress">Thẻ</span> <span id="cardIndexDisplay">0 / 0</span> · ← → ↑ ↓ · S · 1 2 3
+          </div>
+        </div>
+
+        <!-- 3D Flashcard Stage -->
+        <div class="perspective-stage max-w-3xl mx-auto">
+          <div
+            id="flashcardBox"
+            class="flashcard-3d min-h-[370px] sm:min-h-[410px] w-full"
+            tabindex="0"
+            role="button"
+            aria-label="Flashcard"
+          >
+            <!-- FRONT FACE: English Term + Speaker Icon Only (No Text on Button) -->
+            <div class="card-face glass-panel p-6 sm:p-10 min-h-[370px] sm:min-h-[410px] flex flex-col justify-between">
+              <div class="flex items-center justify-between gap-2">
+                <span id="cardDeckBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-100/80 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-200"></span>
+                <span id="cardStatusPill" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+              </div>
+
+              <div class="my-auto py-6 text-center flex flex-col items-center justify-center gap-5">
+                <div id="cardFrontWord" class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-snug px-2"></div>
+
+                <!-- Speaker Icon Button Below Word (Icon Only, No Text) -->
+                <button
+                  id="speakFrontBtn"
+                  type="button"
+                  class="w-14 h-14 rounded-full bg-indigo-500 hover:bg-indigo-600 active:scale-95 text-white shadow-lg shadow-indigo-500/25 flex items-center justify-center transition-all"
+                  aria-label="Listen"
+                >
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span id="cardPhonetic" class="italic"></span>
+                <span data-i18n="tapToFlip">Nhấn hoặc dùng phím mũi tên để lật thẻ</span>
+              </div>
+            </div>
+
+            <!-- BACK FACE: Meaning, Example, Synonyms, Antonyms + Speaker Icon Only -->
+            <div class="card-face card-face-back glass-panel p-6 sm:p-8 min-h-[370px] sm:min-h-[410px] flex flex-col justify-between absolute inset-0 overflow-y-auto">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2.5 flex-wrap">
+                    <span id="cardBackWord" class="text-xl sm:text-2xl font-extrabold"></span>
+                    <button
+                      id="speakBackBtn"
+                      type="button"
+                      class="w-10 h-10 rounded-full bg-indigo-500 hover:bg-indigo-600 active:scale-95 text-white shadow flex items-center justify-center transition-all"
+                      aria-label="Listen"
+                    >
+                      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                      </svg>
+                    </button>
+                  </div>
+                  <p id="cardMeaning" class="text-lg sm:text-xl font-bold text-indigo-700 dark:text-indigo-300 mt-1"></p>
+                </div>
+                <button
+                  id="deleteCurrentCardBtn"
+                  type="button"
+                  class="p-2 rounded-xl text-rose-600 hover:bg-rose-100/70 dark:hover:bg-rose-950/50 transition-colors"
+                  aria-label="Delete card"
+                >
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                    <path d="M10 11v6"></path>
+                    <path d="M14 11v6"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Example sentence -->
+              <div class="glass-elevated p-3.5 my-3 space-y-1">
+                <p id="cardExampleEn" class="text-sm sm:text-base font-medium"></p>
+                <p id="cardExampleVi" class="text-xs sm:text-sm text-slate-600 dark:text-slate-400"></p>
+              </div>
+
+              <!-- Synonyms & Antonyms -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="glass-elevated p-3">
+                  <div class="font-bold text-emerald-700 dark:text-emerald-300 mb-1" data-i18n="synonymsLabel">Đồng nghĩa</div>
+                  <div id="cardSynonyms" class="flex flex-wrap gap-1.5"></div>
+                </div>
+                <div class="glass-elevated p-3">
+                  <div class="font-bold text-rose-700 dark:text-rose-300 mb-1" data-i18n="antonymsLabel">Trái nghĩa</div>
+                  <div id="cardAntonyms" class="flex flex-wrap gap-1.5"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study Controls: Prev / Flip / Next + Mastery Tags (1: Thuộc, 2: Chưa thuộc, 3: Cần ôn tập) -->
+        <div class="max-w-3xl mx-auto flex flex-col gap-3">
+          <div class="flex items-center justify-center gap-2.5 flex-wrap">
+            <button
+              id="prevCardBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm glass-elevated hover:bg-white dark:hover:bg-slate-700 transition-colors"
+            >
+              ← <span data-i18n="prevBtn">Trước</span>
+            </button>
+            <button
+              id="flipCardBtn"
+              type="button"
+              class="px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow transition-colors"
+            >
+              <span data-i18n="flipBtn">Lật thẻ</span>
+            </button>
+            <button
+              id="shuffleCardsBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm glass-elevated hover:bg-white dark:hover:bg-slate-700 transition-colors"
+            >
+              🔀 <span data-i18n="shuffleBtn">Trộn thẻ</span>
+            </button>
+            <button
+              id="nextCardBtn"
+              type="button"
+              class="px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm glass-elevated hover:bg-white dark:hover:bg-slate-700 transition-colors"
+            >
+              <span data-i18n="nextBtn">Sau</span> →
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2">
+            <button
+              id="markMasteredBtn"
+              type="button"
+              class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-emerald-100/90 hover:bg-emerald-200 text-emerald-900 dark:bg-emerald-900/50 dark:hover:bg-emerald-900/75 dark:text-emerald-100 border border-emerald-300/60 dark:border-emerald-700/50 transition-colors"
+            >
+              [1] <span data-i18n="statusMastered">Thuộc</span>
+            </button>
+            <button
+              id="markUnlearnedBtn"
+              type="button"
+              class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-rose-100/90 hover:bg-rose-200 text-rose-900 dark:bg-rose-900/50 dark:hover:bg-rose-900/75 dark:text-rose-100 border border-rose-300/60 dark:border-rose-700/50 transition-colors"
+            >
+              [2] <span data-i18n="statusUnlearned">Chưa thuộc</span>
+            </button>
+            <button
+              id="markReviewBtn"
+              type="button"
+              class="py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm bg-amber-100/90 hover:bg-amber-200 text-amber-900 dark:bg-amber-900/50 dark:hover:bg-amber-900/75 dark:text-amber-100 border border-amber-300/60 dark:border-amber-700/50 transition-colors"
+            >
+              [3] <span data-i18n="statusReview">Cần ôn tập</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 2: PRACTICE & TESTING MODES                          -->
+      <!-- ========================================================= -->
+      <section id="view-practice" class="hidden space-y-4">
+        <!-- Practice Mode Selector Pills -->
+        <div class="glass-panel p-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button data-pmode="listening" class="pmode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
+            <span data-i18n="modeListening">Nghe</span>
+          </button>
+          <button data-pmode="speaking" class="pmode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
+            <span data-i18n="modeSpeaking">Nói</span>
+          </button>
+          <button data-pmode="writing" class="pmode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
+            <span data-i18n="modeWriting">Viết</span>
+          </button>
+          <button data-pmode="matching" class="pmode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
+            <span data-i18n="modeMatching">Nối từ</span>
+          </button>
+          <button data-pmode="assembly" class="pmode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
+            <span data-i18n="modeAssembly">Ghép chữ</span>
+          </button>
+          <button data-pmode="applied" class="pmode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all">
+            <span data-i18n="modeApplied">Bài tập ứng dụng</span>
+          </button>
+        </div>
+
+        <!-- Practice Stage -->
+        <div id="practiceStage" class="glass-panel p-5 sm:p-8 max-w-3xl mx-auto min-h-[360px]"></div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- VIEW 3: ALBUMS, MANUAL ENTRY & SMART AI TEXT PARSER        -->
+      <!-- ========================================================= -->
+      <section id="view-albums" class="hidden space-y-5">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <!-- Column 1: Create New Flashcard Album & Album List -->
+          <div class="glass-panel p-5 space-y-4">
+            <h2 class="text-base sm:text-lg font-extrabold" data-i18n="newAlbumTitle">Tạo Album Flashcard mới</h2>
+            <form id="createAlbumForm" class="flex gap-2">
+              <input
+                id="newAlbumNameInput"
+                type="text"
+                required
+                class="flex-1 px-3.5 py-2 rounded-xl text-sm glass-elevated focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              />
+              <button
+                type="submit"
+                class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white transition-colors"
+              >
+                +
+              </button>
+            </form>
+
+            <div id="albumListContainer" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+          </div>
+
+          <!-- Column 2: Manual Vocabulary Entry Form -->
+          <div class="glass-panel p-5 space-y-3.5">
+            <h2 class="text-base sm:text-lg font-extrabold" data-i18n="manualAddTitle">Nhập từ vựng thủ công</h2>
+            <form id="manualVocabForm" class="space-y-3">
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="fieldEnglish">Tiếng Anh</label>
+                <input
+                  id="manualEn"
+                  type="text"
+                  required
+                  class="w-full px-3.5 py-2 rounded-xl text-sm glass-elevated focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="fieldVietnamese">Nghĩa tiếng Việt</label>
+                <input
+                  id="manualVi"
+                  type="text"
+                  required
+                  class="w-full px-3.5 py-2 rounded-xl text-sm glass-elevated focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                />
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-xs font-bold mb-1" data-i18n="synonymsLabel">Đồng nghĩa</label>
+                  <input
+                    id="manualSyn"
+                    type="text"
+                    class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm glass-elevated focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                  />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold mb-1" data-i18n="antonymsLabel">Trái nghĩa</label>
+                  <input
+                    id="manualAnt"
+                    type="text"
+                    class="w-full px-3 py-2 rounded-xl text-xs sm:text-sm glass-elevated focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                  />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="fieldExample">Ví dụ</label>
+                <input
+                  id="manualEx"
+                  type="text"
+                  class="w-full px-3.5 py-2 rounded-xl text-sm glass-elevated focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold mb-1" data-i18n="targetAlbumLabel">Album</label>
+                <select
+                  id="manualAlbumSelect"
+                  class="w-full px-3.5 py-2 rounded-xl text-sm font-semibold glass-elevated focus:outline-none focus:ring-2 focus:ring-indigo-400"
+                ></select>
+              </div>
+              <button
+                type="submit"
+                class="w-full py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow transition-colors"
+                data-i18n="addCardBtn"
+              >
+                Thêm thẻ
+              </button>
+            </form>
+          </div>
+
+          <!-- Column 3: Smart AI-Style Text-to-Flashcard Generator (Independent of Pre-loaded TOEIC) -->
+          <div class="glass-panel p-5 space-y-3.5">
+            <h2 class="text-base sm:text-lg font-extrabold" data-i18n="smartAiTitle">Nhập thông minh AI</h2>
+            <textarea
+              id="smartAiInput"
+              rows="6"
+              class="w-full px-3.5 py-2.5 rounded-xl text-sm glass-elevated focus:outline-none focus:ring-2 focus:ring-indigo-400"
+            ></textarea>
+            <div class="flex items-center gap-2">
+              <select
+                id="smartAiAlbumSelect"
+                class="flex-1 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold glass-elevated focus:outline-none focus:ring-2 focus:ring-indigo-400"
+              ></select>
+              <button
+                id="smartAiGenerateBtn"
+                type="button"
+                class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow transition-colors"
+                data-i18n="smartAiGenerate"
+              >
+                Tạo thẻ
+              </button>
+            </div>
+            <p id="smartAiFeedback" class="text-xs font-semibold text-emerald-700 dark:text-emerald-300 min-h-[1.25rem]"></p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Mascot Picker Modal (Kid-Friendly Cartoon Presets + Upload / URL) -->
+  <div
+    id="mascotModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/40 backdrop-blur-xs"
+  >
+    <div class="glass-panel max-w-md w-full p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold" data-i18n="mascotModalTitle">Ảnh hoạt hình</h3>
+        <button
+          id="closeMascotModalBtn"
+          type="button"
+          class="w-8 h-8 rounded-xl glass-elevated flex items-center justify-center font-bold"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- Kid-friendly cartoon SVG presets -->
+      <div id="mascotPresetGrid" class="grid grid-cols-4 gap-2.5"></div>
+
+      <!-- Custom Image URL or File Upload -->
+      <div class="space-y-2.5 pt-1">
+        <input
+          id="mascotUrlInput"
+          type="url"
+          class="w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm glass-elevated focus:outline-none focus:ring-2 focus:ring-indigo-400"
+        />
+        <div class="flex items-center justify-between gap-2">
+          <label class="px-3.5 py-2 rounded-xl text-xs font-bold glass-elevated cursor-pointer hover:bg-white dark:hover:bg-slate-700">
+            <span data-i18n="uploadImageBtn">Tải ảnh</span>
+            <input id="mascotFileInput" type="file" accept="image/*" class="sr-only" />
+          </label>
+          <button
+            id="applyMascotUrlBtn"
+            type="button"
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white"
+            data-i18n="applyBtn"
+          >
+            Áp dụng
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner (No alert() or confirm()) -->
+  <div
+    id="toastBanner"
+    class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold shadow-xl glass-elevated border border-indigo-300/60"
+  ></div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. PRE-POPULATED TOEIC VOCABULARY DATA (Từ vựng TOEIC.pdf, Buổi 14–23)
+     * Includes English term, Vietnamese meaning, example, synonyms & antonyms.
+     * =========================================================================
+     */
+    const INITIAL_VOCAB = [
+      { id: 'v001', album: 'toeic_core', en: 'Conference', vi: 'Hội nghị', ex: 'We will host a global conference next month.', exVi: 'Chúng tôi sẽ tổ chức một hội nghị toàn cầu vào tháng tới.', syn: ['symposium', 'convention', 'summit'], ant: [] },
+      { id: 'v002', album: 'toeic_core', en: 'Material', vi: 'Chất liệu', ex: 'This jacket is made of lightweight material.', exVi: 'Chiếc áo khoác này làm bằng chất liệu nhẹ.', syn: ['fabric', 'cloth', 'substance'], ant: [] },
+      { id: 'v003', album: 'toeic_core', en: 'Special cleaning products', vi: 'Các sản phẩm giặt tẩy chuyên dụng', ex: 'Use special cleaning products for silk.', exVi: 'Hãy dùng các sản phẩm giặt tẩy chuyên dụng cho lụa.', syn: ['detergents', 'cleansers'], ant: [] },
+      { id: 'v004', album: 'toeic_core', en: 'Damage the fabric', vi: 'Làm hỏng vải', ex: 'High heat can damage the fabric.', exVi: 'Nhiệt độ cao có thể làm hỏng vải.', syn: ['ruin cloth', 'harm textile'], ant: ['preserve fabric', 'protect cloth'] },
+      { id: 'v005', album: 'toeic_core', en: 'Expedite a service', vi: 'Đẩy nhanh dịch vụ', ex: 'Please expedite a service request for VIP clients.', exVi: 'Vui lòng đẩy nhanh yêu cầu dịch vụ cho khách VIP.', syn: ['accelerate', 'speed up', 'rush'], ant: ['delay', 'slow down', 'postpone'] },
+      { id: 'v006', album: 'toeic_core', en: 'Rush a service', vi: 'Đẩy nhanh dịch vụ', ex: 'Can you rush a service order before noon?', exVi: 'Bạn có thể đẩy nhanh đơn dịch vụ trước buổi trưa không?', syn: ['expedite', 'hasten', 'accelerate'], ant: ['delay', 'postpone'] },
+      { id: 'v007', album: 'toeic_core', en: 'Clinic', vi: 'Phòng khám', ex: 'Visit the local clinic for a health check.', exVi: 'Hãy đến phòng khám địa phương để kiểm tra sức khỏe.', syn: ['medical center', 'infirmary'], ant: [] },
+      { id: 'v008', album: 'toeic_core', en: 'Present at the patient care workshop', vi: 'Thuyết trình tại hội thảo về chăm sóc bệnh nhân', ex: 'Dr. Lin will present at the patient care workshop.', exVi: 'Bác sĩ Lin sẽ thuyết trình tại hội thảo về chăm sóc bệnh nhân.', syn: ['speak at seminar', 'deliver talk'], ant: [] },
+      { id: 'v009', album: 'toeic_core', en: 'Realize', vi: 'Nhận ra', ex: 'She realized the mistake right away.', exVi: 'Cô ấy nhận ra sai sót ngay lập tức.', syn: ['recognize', 'understand', 'comprehend'], ant: ['overlook', 'miss', 'ignore'] },
+      { id: 'v010', album: 'toeic_core', en: 'Give someone a ride', vi: 'Chở ai đó', ex: 'I can give someone a ride to the station.', exVi: 'Tôi có thể chở ai đó ra nhà ga.', syn: ['drive', 'pick up', 'transport'], ant: [] },
+      { id: 'v011', album: 'toeic_core', en: 'Letter of recommendation', vi: 'Thư tiến cử', ex: 'The manager wrote a strong letter of recommendation.', exVi: 'Quản lý đã viết một thư tiến cử rất tốt.', syn: ['reference letter', 'endorsement'], ant: [] },
+      { id: 'v012', album: 'toeic_core', en: 'Prescription', vi: 'Đơn thuốc', ex: 'Take this prescription to the pharmacy.', exVi: 'Hãy mang đơn thuốc này đến hiệu thuốc.', syn: ['medication order', 'script'], ant: [] },
+      { id: 'v013', album: 'toeic_core', en: 'Postpone', vi: 'Trì hoãn, hoãn lại', ex: 'We had to postpone the meeting until Friday.', exVi: 'Chúng tôi phải hoãn cuộc họp đến thứ Sáu.', syn: ['defer', 'delay', 'put off'], ant: ['expedite', 'advance', 'bring forward'] },
+      { id: 'v014', album: 'toeic_core', en: 'Reserve a table', vi: 'Đặt bàn nhà hàng', ex: 'Let us reserve a table for four at seven.', exVi: 'Hãy đặt bàn nhà hàng cho bốn người lúc 7 giờ.', syn: ['book a table', 'make a reservation'], ant: ['cancel reservation'] },
+      { id: 'v015', album: 'toeic_core', en: 'Time reporting system', vi: 'Hệ thống chấm công', ex: 'Log your hours in the time reporting system.', exVi: 'Hãy ghi nhận giờ làm trong hệ thống chấm công.', syn: ['attendance system', 'timesheets'], ant: [] },
+      { id: 'v016', album: 'toeic_core', en: 'Documentation', vi: 'Tài liệu, hồ sơ, giấy tờ', ex: 'Keep all project documentation updated.', exVi: 'Hãy giữ mọi tài liệu hồ sơ dự án được cập nhật.', syn: ['records', 'paperwork', 'files'], ant: [] },
+      { id: 'v017', album: 'toeic_core', en: 'What do you mean?', vi: 'Ý bạn là gì?', ex: 'Could you clarify what you mean?', exVi: 'Bạn có thể làm rõ ý bạn là gì không?', syn: ['what do you intend', 'how do you mean'], ant: [] },
+      { id: 'v018', album: 'toeic_core', en: 'A guide', vi: 'Người hướng dẫn / tài liệu hướng dẫn', ex: 'Read a guide before operating the device.', exVi: 'Hãy đọc tài liệu hướng dẫn trước khi vận hành thiết bị.', syn: ['manual', 'handbook', 'mentor'], ant: [] },
+      { id: 'v019', album: 'toeic_core', en: 'In the meantime', vi: 'Trong thời gian đó', ex: 'Wait here; I will check the file in the meantime.', exVi: 'Hãy đợi ở đây; trong thời gian đó tôi sẽ kiểm tra tệp.', syn: ['meanwhile', 'in the interim'], ant: [] },
+      { id: 'v020', album: 'toeic_core', en: 'Necessary', vi: 'Cần thiết, thiết yếu', ex: 'Safety goggles are necessary in the lab.', exVi: 'Kính bảo hộ là cần thiết trong phòng thí nghiệm.', syn: ['essential', 'required', 'vital'], ant: ['unnecessary', 'optional', 'dispensable'] },
+      { id: 'v021', album: 'toeic_core', en: 'Author a manual', vi: 'Viết tài liệu hướng dẫn sử dụng', ex: 'She was asked to author a manual for new hires.', exVi: 'Cô ấy được giao viết tài liệu hướng dẫn sử dụng cho nhân viên mới.', syn: ['write a guide', 'draft instructions'], ant: [] },
+      { id: 'v022', album: 'toeic_core', en: 'A carpet installer', vi: 'Thợ lắp đặt thảm', ex: 'A carpet installer arrived at nine o’clock.', exVi: 'Thợ lắp đặt thảm đã đến lúc 9 giờ.', syn: ['flooring technician', 'carpet fitter'], ant: [] },
+      { id: 'v023', album: 'toeic_core', en: 'Interior designers', vi: 'Nhà thiết kế nội thất', ex: 'Interior designers planned the new lobby.', exVi: 'Các nhà thiết kế nội thất đã lên kế hoạch cho sảnh mới.', syn: ['space planners', 'decor specialists'], ant: [] },
+      { id: 'v024', album: 'toeic_core', en: 'Cleaning staff', vi: 'Nhân viên vệ sinh', ex: 'Cleaning staff tidy the offices every evening.', exVi: 'Nhân viên vệ sinh dọn dẹp văn phòng mỗi tối.', syn: ['janitorial team', 'custodians'], ant: [] },
+      { id: 'v025', album: 'toeic_core', en: 'Office receptionists', vi: 'Nhân viên lễ tân văn phòng', ex: 'Office receptionists greet visitors at the front desk.', exVi: 'Nhân viên lễ tân văn phòng đón khách ở quầy lễ tân.', syn: ['front desk staff', 'greeters'], ant: [] },
+      { id: 'v026', album: 'toeic_core', en: 'Vacuum the carpet', vi: 'Hút bụi thảm', ex: 'Remember to vacuum the carpet before guests arrive.', exVi: 'Nhớ hút bụi thảm trước khi khách đến.', syn: ['clean rug with vacuum', 'hoover'], ant: [] },
+      { id: 'v027', album: 'toeic_core', en: 'Stains', vi: 'Các vết bẩn', ex: 'Remove coffee stains immediately.', exVi: 'Hãy loại bỏ các vết bẩn cà phê ngay lập tức.', syn: ['spots', 'marks', 'blemishes'], ant: ['cleanliness', 'spotlessness'] },
+      { id: 'v028', album: 'toeic_core', en: 'Shampoo the carpet', vi: 'Giặt thảm bằng dung dịch làm sạch chuyên dụng', ex: 'We shampoo the carpet twice a year.', exVi: 'Chúng tôi giặt thảm bằng dung dịch làm sạch chuyên dụng hai lần mỗi năm.', syn: ['deep-clean carpet', 'wash rug'], ant: [] },
+      { id: 'v029', album: 'toeic_core', en: 'Steam cleaning machine', vi: 'Máy làm sạch bằng hơi nước', ex: 'A steam cleaning machine sanitizes upholstery.', exVi: 'Máy làm sạch bằng hơi nước khử khuẩn đồ bọc nệm.', syn: ['steam cleaner', 'vapor cleaner'], ant: [] },
+      { id: 'v030', album: 'toeic_core', en: 'Take a break', vi: 'Nghỉ giải lao, nghỉ ngơi một lát', ex: 'Let us take a break for ten minutes.', exVi: 'Hãy nghỉ giải lao mười phút nhé.', syn: ['rest', 'pause', 'take five'], ant: ['continue non-stop', 'push through'] },
+      { id: 'v031', album: 'toeic_core', en: 'Be equipped with', vi: 'Được trang bị', ex: 'Every room is equipped with air conditioning.', exVi: 'Mỗi phòng đều được trang bị điều hòa không khí.', syn: ['fitted with', 'furnished with', 'supplied with'], ant: ['lacking', 'unequipped'] },
+      { id: 'v032', album: 'toeic_core', en: 'Child protection function', vi: 'Chức năng bảo vệ trẻ em', ex: 'Activate the child protection function on the panel.', exVi: 'Hãy bật chức năng bảo vệ trẻ em trên bảng điều khiển.', syn: ['child lock', 'safety lock'], ant: [] },
+      { id: 'v033', album: 'toeic_core', en: 'Prevent unintentional running', vi: 'Ngăn máy hoạt động ngoài ý muốn', ex: 'This lock helps prevent unintentional running.', exVi: 'Khóa này giúp ngăn máy hoạt động ngoài ý muốn.', syn: ['avoid accidental start', 'stop unintended operation'], ant: [] },
+      { id: 'v034', album: 'toeic_core', en: 'Press the Start button', vi: 'Nhấn nút khởi động', ex: 'Press the Start button to begin the cycle.', exVi: 'Nhấn nút khởi động để bắt đầu chu trình.', syn: ['hit start', 'push start key'], ant: ['press stop', 'power off'] },
+      { id: 'v035', album: 'toeic_core', en: 'Otherwise', vi: 'Nếu không thì', ex: 'Save your work; otherwise, you may lose changes.', exVi: 'Hãy lưu công việc; nếu không thì bạn có thể mất thay đổi.', syn: ['or else', 'if not'], ant: [] },
+      { id: 'v036', album: 'toeic_core', en: 'Signal display', vi: 'Màn hình hiển thị tín hiệu', ex: 'Check the signal display for status codes.', exVi: 'Kiểm tra màn hình hiển thị tín hiệu để xem mã trạng thái.', syn: ['indicator screen', 'status display'], ant: [] },
+      { id: 'v037', album: 'toeic_core', en: 'Control panel', vi: 'Bảng điều khiển', ex: 'Adjust the temperature on the control panel.', exVi: 'Điều chỉnh nhiệt độ trên bảng điều khiển.', syn: ['dashboard', 'console', 'interface panel'], ant: [] },
+      { id: 'v038', album: 'toeic_core', en: 'Appliance door', vi: 'Cửa thiết bị', ex: 'Close the appliance door securely.', exVi: 'Đóng cửa thiết bị thật chặt.', syn: ['unit door', 'machine hatch'], ant: [] },
+      { id: 'v039', album: 'toeic_core', en: 'Avoid injury', vi: 'Tránh bị thương', ex: 'Wear gloves to avoid injury.', exVi: 'Đeo găng tay để tránh bị thương.', syn: ['prevent harm', 'stay safe'], ant: ['risk injury', 'get hurt'] },
+      { id: 'v040', album: 'toeic_core', en: 'Wash cycle', vi: 'Chu trình rửa', ex: 'Select the gentle wash cycle for wool.', exVi: 'Chọn chu trình rửa nhẹ cho đồ len.', syn: ['washing program', 'rinse cycle'], ant: [] },
+      { id: 'v041', album: 'toeic_core', en: 'Be suspended', vi: 'Bị tạm ngưng', ex: 'Operations will be suspended during maintenance.', exVi: 'Hoạt động sẽ bị tạm ngưng trong thời gian bảo trì.', syn: ['paused', 'halted', 'interrupted'], ant: ['resumed', 'ongoing', 'active'] },
+      { id: 'v042', album: 'toeic_core', en: 'Emit steam', vi: 'Tỏa ra hơi nước', ex: 'The kettle will emit steam when boiling.', exVi: 'Ấm nước sẽ tỏa ra hơi nước khi sôi.', syn: ['release vapor', 'give off steam'], ant: [] },
+      { id: 'v043', album: 'toeic_core', en: 'Inform', vi: 'Thông báo', ex: 'Please inform the team of any schedule change.', exVi: 'Vui lòng thông báo cho nhóm về mọi thay đổi lịch trình.', syn: ['notify', 'advise', 'update'], ant: ['withhold', 'conceal'] },
+      { id: 'v044', album: 'toeic_core', en: 'Assistant', vi: 'Trợ lý', ex: 'My assistant will coordinate the travel plans.', exVi: 'Trợ lý của tôi sẽ điều phối kế hoạch đi lại.', syn: ['aide', 'deputy', 'helper'], ant: ['director', 'head'] },
+      { id: 'v045', album: 'toeic_core', en: 'User interface', vi: 'Giao diện người dùng', ex: 'The new user interface is simple and intuitive.', exVi: 'Giao diện người dùng mới đơn giản và trực quan.', syn: ['UI', 'screen layout'], ant: [] },
+      { id: 'v046', album: 'toeic_core', en: 'Valuable', vi: 'Quý giá', ex: 'Her feedback is valuable to our team.', exVi: 'Phản hồi của cô ấy rất quý giá đối với nhóm chúng tôi.', syn: ['precious', 'worthwhile', 'beneficial'], ant: ['worthless', 'valueless', 'trivial'] },
+      { id: 'v047', album: 'toeic_core', en: 'Remarkable', vi: 'Đáng chú ý', ex: 'Sales showed a remarkable improvement this quarter.', exVi: 'Doanh số cho thấy sự cải thiện đáng chú ý quý này.', syn: ['extraordinary', 'notable', 'impressive'], ant: ['ordinary', 'unremarkable', 'commonplace'] },
+      { id: 'v048', album: 'toeic_core', en: 'Attention to detail', vi: 'Sự chú trọng đến chi tiết', ex: 'Accounting requires strong attention to detail.', exVi: 'Kế toán đòi hỏi sự chú trọng đến chi tiết cao.', syn: ['thoroughness', 'precision', 'carefulness'], ant: ['carelessness', 'negligence'] },
+      { id: 'v049', album: 'toeic_core', en: 'Quality', vi: 'Phẩm chất', ex: 'Leadership quality matters in every department.', exVi: 'Phẩm chất lãnh đạo quan trọng ở mọi phòng ban.', syn: ['trait', 'characteristic', 'standard'], ant: ['flaw', 'defect'] },
+      { id: 'v050', album: 'toeic_core', en: 'Hidden', vi: 'Ẩn giấu', ex: 'There are no hidden fees in this plan.', exVi: 'Không có khoản phí ẩn giấu nào trong gói này.', syn: ['concealed', 'undisclosed', 'obscured'], ant: ['visible', 'transparent', 'exposed'] },
+      { id: 'v051', album: 'toeic_core', en: 'Promote', vi: 'Thăng chức; thúc đẩy', ex: 'They plan to promote her to senior analyst.', exVi: 'Họ dự định thăng chức cô ấy lên chuyên viên phân tích cao cấp.', syn: ['advance', 'elevate', 'boost'], ant: ['demote', 'hinder', 'block'] },
+      { id: 'v052', album: 'toeic_core', en: 'Position', vi: 'Vị trí, chức vụ', ex: 'He applied for the marketing manager position.', exVi: 'Anh ấy đã ứng tuyển vị trí giám đốc tiếp thị.', syn: ['role', 'post', 'job'], ant: [] },
+      { id: 'v053', album: 'toeic_core', en: 'Participation', vi: 'Sự tham gia', ex: 'Client participation made the workshop lively.', exVi: 'Sự tham gia của khách hàng làm buổi hội thảo sôi nổi.', syn: ['involvement', 'engagement', 'attendance'], ant: ['absence', 'withdrawal'] },
+      { id: 'v054', album: 'toeic_core', en: 'Monitor', vi: 'Giám sát', ex: 'Managers monitor daily delivery metrics.', exVi: 'Quản lý giám sát các chỉ số giao hàng hằng ngày.', syn: ['track', 'supervise', 'observe'], ant: ['neglect', 'ignore'] },
+      { id: 'v055', album: 'toeic_core', en: 'Loyal', vi: 'Trung thành', ex: 'We appreciate our loyal customers.', exVi: 'Chúng tôi trân trọng những khách hàng trung thành.', syn: ['faithful', 'devoted', 'dedicated'], ant: ['disloyal', 'unfaithful'] },
+      { id: 'v056', album: 'toeic_core', en: 'Value', vi: 'Coi trọng, đánh giá cao', ex: 'We value punctuality and honesty.', exVi: 'Chúng tôi coi trọng sự đúng giờ và trung thực.', syn: ['appreciate', 'prize', 'cherish'], ant: ['undervalue', 'disregard'] },
+      { id: 'v057', album: 'toeic_core', en: 'Disruption', vi: 'Sự gián đoạn, xáo trộn', ex: 'The power outage caused minimal disruption.', exVi: 'Sự cố mất điện gây ra sự gián đoạn rất nhỏ.', syn: ['interruption', 'disturbance', 'delay'], ant: ['continuity', 'smoothness'] },
+      { id: 'v058', album: 'toeic_core', en: 'Routine', vi: 'Lịch trình thường nhật, thói quen', ex: 'Morning exercise is part of my routine.', exVi: 'Tập thể dục buổi sáng là một phần lịch trình thường nhật của tôi.', syn: ['habit', 'custom', 'schedule'], ant: ['exception', 'irregularity'] },
+      { id: 'v059', album: 'toeic_core', en: 'Raise', vi: 'Sự tăng lương', ex: 'Every staff member received a five percent raise.', exVi: 'Mỗi nhân viên đều được tăng lương năm phần trăm.', syn: ['pay increase', 'salary hike'], ant: ['pay cut', 'reduction'] },
+      { id: 'v060', album: 'toeic_core', en: 'Supervisor', vi: 'Người giám sát', ex: 'Ask your supervisor before leaving early.', exVi: 'Hãy hỏi người giám sát trước khi về sớm.', syn: ['manager', 'overseer', 'team lead'], ant: ['subordinate', 'trainee'] },
+      { id: 'v061', album: 'toeic_core', en: 'Approve', vi: 'Phê duyệt, chấp thuận', ex: 'Finance will approve the budget today.', exVi: 'Bộ phận tài chính sẽ phê duyệt ngân sách hôm nay.', syn: ['authorize', 'endorse', 'sanction'], ant: ['reject', 'disapprove', 'deny'] },
+      { id: 'v062', album: 'toeic_core', en: 'Board of managers', vi: 'Ban giám đốc', ex: 'The proposal goes to the board of managers.', exVi: 'Đề xuất được chuyển tới ban giám đốc.', syn: ['executive board', 'management committee'], ant: [] },
+      { id: 'v063', album: 'toeic_core', en: 'Efficiency', vi: 'Hiệu suất, sự hiệu quả', ex: 'Automation improved warehouse efficiency.', exVi: 'Tự động hóa cải thiện hiệu suất nhà kho.', syn: ['productivity', 'effectiveness'], ant: ['inefficiency', 'waste'] },
+      { id: 'v064', album: 'toeic_core', en: 'Schedule an appointment', vi: 'Sắp xếp lịch hẹn', ex: 'Call the dental office to schedule an appointment.', exVi: 'Gọi phòng nha khoa để sắp xếp lịch hẹn.', syn: ['book a meeting', 'set an appointment'], ant: ['cancel appointment'] },
+      { id: 'v065', album: 'toeic_core', en: 'Make a reservation', vi: 'Đặt chỗ', ex: 'Please make a reservation at least two days ahead.', exVi: 'Vui lòng đặt chỗ trước ít nhất hai ngày.', syn: ['book in advance', 'reserve'], ant: ['cancel booking'] },
+      { id: 'v066', album: 'toeic_core', en: 'Via phone or email', vi: 'Qua điện thoại hoặc email', ex: 'You can reach support via phone or email.', exVi: 'Bạn có thể liên hệ hỗ trợ qua điện thoại hoặc email.', syn: ['by call or message', 'remotely'], ant: ['in person'] },
+      { id: 'v067', album: 'toeic_core', en: 'Be promoted to a position', vi: 'Được thăng chức lên vị trí', ex: 'She was promoted to a position of director.', exVi: 'Cô ấy được thăng chức lên vị trí giám đốc.', syn: ['advance to a post', 'move up'], ant: ['be demoted'] },
+      { id: 'v068', album: 'toeic_core', en: 'Newly created position', vi: 'Vị trí mới được tạo ra', ex: 'This is a newly created position in analytics.', exVi: 'Đây là vị trí mới được tạo ra trong mảng phân tích.', syn: ['new role', 'fresh opening'], ant: [] },
+      { id: 'v069', album: 'toeic_core', en: 'Effective November 14', vi: 'Có hiệu lực từ ngày 14 tháng 11', ex: 'The updated policy is effective November 14.', exVi: 'Chính sách cập nhật có hiệu lực từ ngày 14 tháng 11.', syn: ['starting November 14', 'in effect Nov 14'], ant: [] },
+      { id: 'v070', album: 'toeic_core', en: 'Customer service department', vi: 'Bộ phận dịch vụ khách hàng', ex: 'Contact the customer service department for help.', exVi: 'Liên hệ bộ phận dịch vụ khách hàng để được hỗ trợ.', syn: ['support team', 'client care'], ant: [] },
+      { id: 'v071', album: 'toeic_core', en: 'Work closely with', vi: 'Làm việc chặt chẽ với', ex: 'Designers work closely with engineers.', exVi: 'Nhà thiết kế làm việc chặt chẽ với kỹ sư.', syn: ['collaborate closely', 'partner with'], ant: ['work independently'] },
+      { id: 'v072', album: 'toeic_core', en: 'General manager', vi: 'Tổng giám đốc', ex: 'The general manager welcomed all guests.', exVi: 'Tổng giám đốc đã chào đón toàn thể khách mời.', syn: ['managing director', 'CEO'], ant: [] },
+      { id: 'v073', album: 'toeic_core', en: 'Monitor employee performance', vi: 'Theo dõi hiệu suất làm việc của nhân viên', ex: 'Team leads monitor employee performance weekly.', exVi: 'Trưởng nhóm theo dõi hiệu suất làm việc của nhân viên hằng tuần.', syn: ['track staff output', 'evaluate performance'], ant: [] },
+      { id: 'v074', album: 'toeic_core', en: 'Conduct a survey', vi: 'Tiến hành khảo sát', ex: 'We conduct a survey after each training session.', exVi: 'Chúng tôi tiến hành khảo sát sau mỗi buổi đào tạo.', syn: ['run a poll', 'carry out a survey'], ant: [] },
+      { id: 'v075', album: 'toeic_core', en: 'Consumer demand', vi: 'Nhu cầu của người tiêu dùng', ex: 'Consumer demand for organic snacks is growing.', exVi: 'Nhu cầu của người tiêu dùng đối với đồ ăn nhẹ hữu cơ đang tăng.', syn: ['buyer demand', 'market appetite'], ant: ['lack of demand'] },
+      { id: 'v076', album: 'toeic_core', en: 'Be likely to purchase', vi: 'Có khả năng mua hàng', ex: 'Shoppers are likely to purchase discounted bundles.', exVi: 'Người mua có khả năng mua hàng theo gói giảm giá.', syn: ['tend to buy', 'apt to purchase'], ant: ['unlikely to buy'] },
+      { id: 'v077', album: 'toeic_core', en: 'Eco-friendly products', vi: 'Sản phẩm thân thiện với môi trường', ex: 'Our store stocks eco-friendly products.', exVi: 'Cửa hàng chúng tôi có các sản phẩm thân thiện với môi trường.', syn: ['green goods', 'sustainable items'], ant: ['polluting goods'] },
+      { id: 'v078', album: 'toeic_core', en: 'Be on the rise', vi: 'Đang có xu hướng gia tăng', ex: 'Online bookings are on the rise.', exVi: 'Đặt chỗ trực tuyến đang có xu hướng gia tăng.', syn: ['increasing', 'growing', 'climbing'], ant: ['declining', 'falling', 'dropping'] },
+      { id: 'v079', album: 'toeic_core', en: 'Due to its convenience', vi: 'Do sự tiện lợi của nó', ex: 'App payments grew due to its convenience.', exVi: 'Thanh toán qua ứng dụng tăng do sự tiện lợi của nó.', syn: ['because of its ease', 'owing to convenience'], ant: [] },
+      { id: 'v080', album: 'toeic_core', en: 'Nutritional quality', vi: 'Chất lượng dinh dưỡng', ex: 'School lunches focus on nutritional quality.', exVi: 'Bữa trưa ở trường chú trọng chất lượng dinh dưỡng.', syn: ['dietary value', 'nourishment level'], ant: [] },
+      { id: 'v081', album: 'toeic_core', en: 'File a report', vi: 'Nộp báo cáo', ex: 'Please file a report before Friday evening.', exVi: 'Vui lòng nộp báo cáo trước tối thứ Sáu.', syn: ['submit a report', 'turn in a report'], ant: [] },
+      { id: 'v082', album: 'toeic_core', en: 'Submit a report', vi: 'Gửi báo cáo', ex: 'Submit a report on monthly expenses.', exVi: 'Gửi báo cáo về chi phí hằng tháng.', syn: ['file a report', 'hand in a report'], ant: [] },
+      { id: 'v083', album: 'toeic_core', en: 'During the course of a project', vi: 'Trong suốt quá trình thực hiện dự án', ex: 'Requirements may evolve during the course of a project.', exVi: 'Yêu cầu có thể thay đổi trong suốt quá trình thực hiện dự án.', syn: ['throughout a project', 'while executing a project'], ant: [] },
+      { id: 'v084', album: 'toeic_core', en: 'Be responsible for', vi: 'Chịu trách nhiệm cho', ex: 'She is responsible for client onboarding.', exVi: 'Cô ấy chịu trách nhiệm cho việc tiếp nhận khách hàng mới.', syn: ['in charge of', 'accountable for'], ant: ['exempt from'] },
+      { id: 'v085', album: 'toeic_core', en: 'The selection of potential sites', vi: 'Việc lựa chọn các địa điểm tiềm năng', ex: 'They reviewed the selection of potential sites.', exVi: 'Họ đã xem xét việc lựa chọn các địa điểm tiềm năng.', syn: ['choosing candidate locations', 'site picking'], ant: [] },
+      { id: 'v086', album: 'toeic_core', en: 'Conduct an appraisal', vi: 'Tiến hành thẩm định', ex: 'Experts will conduct an appraisal of the property.', exVi: 'Các chuyên gia sẽ tiến hành thẩm định bất động sản.', syn: ['perform an assessment', 'evaluate'], ant: [] },
+      { id: 'v087', album: 'toeic_core', en: 'Building sites', vi: 'Các địa điểm xây dựng', ex: 'Hard hats are required at all building sites.', exVi: 'Mũ bảo hộ bắt buộc tại tất cả các địa điểm xây dựng.', syn: ['construction sites', 'work sites'], ant: [] },
+      { id: 'v088', album: 'toeic_core', en: 'Subway closures', vi: 'Việc đóng cửa các tuyến tàu điện ngầm', ex: 'Weekend subway closures affected travel.', exVi: 'Việc đóng cửa các tuyến tàu điện ngầm cuối tuần ảnh hưởng việc đi lại.', syn: ['metro shutdowns', 'rail closures'], ant: ['normal subway service'] },
+      { id: 'v089', album: 'toeic_core', en: 'Replacement work', vi: 'Công việc thay thế', ex: 'Track replacement work runs overnight.', exVi: 'Công việc thay thế đường ray diễn ra qua đêm.', syn: ['substitution work', 'repair work'], ant: [] },
+      { id: 'v090', album: 'toeic_core', en: 'Shuttle bus service', vi: 'Dịch vụ xe buýt trung chuyển', ex: 'A free shuttle bus service runs every ten minutes.', exVi: 'Dịch vụ xe buýt trung chuyển miễn phí chạy mỗi mười phút.', syn: ['transfer bus', 'feeder bus'], ant: [] },
+      { id: 'v091', album: 'toeic_core', en: 'Be available for commuters', vi: 'Có sẵn phục vụ người đi lại', ex: 'Extra trains will be available for commuters.', exVi: 'Các chuyến tàu tăng cường sẽ có sẵn phục vụ người đi lại.', syn: ['open to travelers', 'ready for riders'], ant: ['unavailable'] },
+      { id: 'v092', album: 'toeic_core', en: 'Dine at a restaurant', vi: 'Ăn uống tại nhà hàng', ex: 'We love to dine at a restaurant by the river.', exVi: 'Chúng tôi thích ăn uống tại nhà hàng bên sông.', syn: ['eat out', 'have dinner out'], ant: ['eat at home', 'cook in'] },
+      { id: 'v093', album: 'toeic_core', en: 'Dinnerware', vi: 'Bộ đồ ăn bát, đĩa, chén', ex: 'This ceramic dinnerware is dishwasher safe.', exVi: 'Bộ đồ ăn bát đĩa chén bằng gốm này dùng được cho máy rửa bát.', syn: ['tableware', 'dishware', 'crockery'], ant: [] },
+      { id: 'v094', album: 'toeic_core', en: 'Place an order', vi: 'Đặt hàng', ex: 'You can place an order online anytime.', exVi: 'Bạn có thể đặt hàng trực tuyến bất cứ lúc nào.', syn: ['submit an order', 'make a purchase'], ant: ['cancel an order'] },
+      { id: 'v095', album: 'toeic_core', en: 'Order form', vi: 'Phiếu đặt hàng', ex: 'Fill out the order form completely.', exVi: 'Hãy điền đầy đủ vào phiếu đặt hàng.', syn: ['requisition form', 'purchase form'], ant: [] },
+      { id: 'v096', album: 'toeic_core', en: 'Indicate', vi: 'Cho biết', ex: 'Please indicate your preferred delivery date.', exVi: 'Vui lòng cho biết ngày giao hàng bạn mong muốn.', syn: ['specify', 'show', 'state'], ant: ['conceal', 'omit'] },
+      { id: 'v097', album: 'toeic_core', en: 'A set of 12-piece dinnerware', vi: 'Một bộ đồ ăn gồm 12 món', ex: 'They ordered a set of 12-piece dinnerware.', exVi: 'Họ đã đặt một bộ đồ ăn gồm 12 món.', syn: ['12-piece dish set', 'tableware set'], ant: [] },
+      { id: 'v098', album: 'toeic_core', en: 'Ceramic', vi: 'Bằng gốm, sứ', ex: 'The mugs are crafted from fine ceramic.', exVi: 'Những chiếc cốc được làm từ gốm sứ mịn.', syn: ['porcelain', 'pottery', 'earthenware'], ant: ['metal', 'plastic'] },
+      { id: 'v099', album: 'toeic_core', en: 'Might be a mistake', vi: 'Có thể là một sự nhầm lẫn', ex: 'That charge might be a mistake.', exVi: 'Khoản phí đó có thể là một sự nhầm lẫn.', syn: ['could be an error', 'possibly a mix-up'], ant: [] },
+      { id: 'v100', album: 'toeic_core', en: 'Mean to do something', vi: 'Có ý định làm gì', ex: 'I did not mean to do something hasty.', exVi: 'Tôi không có ý định làm điều gì vội vàng.', syn: ['intend to do', 'plan to do'], ant: ['do accidentally'] },
+      { id: 'v101', album: 'toeic_core', en: 'Be processed', vi: 'Được xử lý đơn hàng', ex: 'Orders will be processed within 24 hours.', exVi: 'Các đơn hàng sẽ được xử lý trong vòng 24 giờ.', syn: ['handled', 'fulfilled', 'completed'], ant: ['pending', 'unprocessed'] },
+      { id: 'v102', album: 'toeic_core', en: 'Ideally', vi: 'Lý tưởng nhất là', ex: 'Ideally, we finish the draft by noon.', exVi: 'Lý tưởng nhất là chúng ta hoàn thành bản nháp trước trưa.', syn: ['optimally', 'in an ideal world'], ant: [] },
+      { id: 'v103', album: 'toeic_core', en: 'Make sure', vi: 'Đảm bảo', ex: 'Make sure the doors are locked.', exVi: 'Hãy đảm bảo các cửa đã được khóa.', syn: ['ensure', 'verify', 'confirm'], ant: ['overlook', 'assume'] },
+      { id: 'v104', album: 'toeic_core', en: 'Annual festival', vi: 'Lễ hội hằng năm', ex: 'The town hosts an annual festival in spring.', exVi: 'Thị trấn tổ chức lễ hội hằng năm vào mùa xuân.', syn: ['yearly celebration', 'annual fair'], ant: [] },
+      { id: 'v105', album: 'toeic_core', en: 'Be held', vi: 'Được tổ chức', ex: 'The seminar will be held in Hall B.', exVi: 'Buổi hội thảo sẽ được tổ chức ở hội trường B.', syn: ['take place', 'be hosted'], ant: ['be canceled'] },
+      { id: 'v106', album: 'toeic_core', en: 'Resident', vi: 'Cư dân', ex: 'Each resident receives a parking pass.', exVi: 'Mỗi cư dân nhận được một thẻ đỗ xe.', syn: ['inhabitant', 'local', 'occupant'], ant: ['visitor', 'tourist'] },
+      { id: 'v107', album: 'toeic_core', en: 'Offer someone the chance to do something', vi: 'Mang đến cho ai cơ hội làm gì', ex: 'Internships offer someone the chance to do something practical.', exVi: 'Thực tập mang đến cho ai cơ hội làm việc thực tế.', syn: ['give an opportunity', 'allow someone to'], ant: ['deny the chance'] },
+      { id: 'v108', album: 'toeic_core', en: 'Discover', vi: 'Khám phá', ex: 'Visitors can discover local crafts.', exVi: 'Du khách có thể khám phá đồ thủ công địa phương.', syn: ['find', 'uncover', 'explore'], ant: ['hide', 'miss'] },
+      { id: 'v109', album: 'toeic_core', en: 'Art gallery', vi: 'Phòng trưng bày nghệ thuật', ex: 'A new art gallery opened downtown.', exVi: 'Một phòng trưng bày nghệ thuật mới mở ở trung tâm.', syn: ['exhibition hall', 'art space'], ant: [] },
+      { id: 'v110', album: 'toeic_core', en: 'Gallery owner', vi: 'Chủ phòng trưng bày', ex: 'The gallery owner curated the exhibition.', exVi: 'Chủ phòng trưng bày đã tuyển chọn tác phẩm cho triển lãm.', syn: ['gallery proprietor', 'curator'], ant: [] },
+      { id: 'v111', album: 'toeic_core', en: 'Participating', vi: 'Tham gia', ex: 'All participating shops offer discounts.', exVi: 'Tất cả các cửa hàng tham gia đều giảm giá.', syn: ['taking part', 'joining', 'involved'], ant: ['non-participating', 'excluding'] },
+      { id: 'v112', album: 'toeic_core', en: 'Local restaurant', vi: 'Nhà hàng địa phương', ex: 'Try fresh seafood at a local restaurant.', exVi: 'Hãy thử hải sản tươi sống tại một nhà hàng địa phương.', syn: ['neighborhood eatery', 'local diner'], ant: [] },
+      { id: 'v113', album: 'toeic_core', en: 'Be available', vi: 'Có sẵn', ex: 'Tickets are available at the box office.', exVi: 'Vé có sẵn tại phòng vé.', syn: ['accessible', 'obtainable', 'in stock'], ant: ['unavailable', 'sold out'] },
+      { id: 'v114', album: 'toeic_core', en: 'Pandemic', vi: 'Đại dịch', ex: 'The pandemic accelerated digital work.', exVi: 'Đại dịch đã thúc đẩy làm việc số.', syn: ['global outbreak', 'epidemic'], ant: [] },
+      { id: 'v115', album: 'toeic_core', en: 'Be hit hard by', vi: 'Bị ảnh hưởng nặng nề bởi', ex: 'Tourism was hit hard by travel limits.', exVi: 'Ngành du lịch bị ảnh hưởng nặng nề bởi hạn chế đi lại.', syn: ['severely affected by', 'hard-hit by'], ant: ['unaffected by'] },
+      { id: 'v116', album: 'toeic_core', en: 'Significant decline', vi: 'Sự sụt giảm đáng kể', ex: 'Costs saw a significant decline last year.', exVi: 'Chi phí chứng kiến sự sụt giảm đáng kể năm ngoái.', syn: ['sharp drop', 'marked decrease'], ant: ['significant rise', 'surge'] },
+      { id: 'v117', album: 'toeic_core', en: 'Adopt measures', vi: 'Áp dụng các biện pháp', ex: 'We must adopt measures to save energy.', exVi: 'Chúng ta phải áp dụng các biện pháp để tiết kiệm năng lượng.', syn: ['take steps', 'implement policies'], ant: ['ignore problems'] },
+      { id: 'v118', album: 'toeic_core', en: 'Improve efficiency', vi: 'Cải thiện hiệu suất', ex: 'New software will improve efficiency.', exVi: 'Phần mềm mới sẽ cải thiện hiệu suất.', syn: ['boost productivity', 'streamline'], ant: ['reduce efficiency'] },
+      { id: 'v119', album: 'toeic_core', en: 'Reduce costs', vi: 'Cắt giảm chi phí', ex: 'Bulk buying helps reduce costs.', exVi: 'Mua số lượng lớn giúp cắt giảm chi phí.', syn: ['cut expenses', 'lower costs'], ant: ['increase costs', 'raise expenses'] },
+      { id: 'v120', album: 'toeic_core', en: 'Cope with', vi: 'Đối phó với', ex: 'Our team can cope with high demand.', exVi: 'Nhóm chúng tôi có thể đối phó với nhu cầu cao.', syn: ['handle', 'manage', 'deal with'], ant: ['struggle with', 'fail to handle'] },
+      { id: 'v121', album: 'toeic_core', en: 'Financial situation', vi: 'Tình hình tài chính', ex: 'The board reviewed our financial situation.', exVi: 'Hội đồng đã xem xét tình hình tài chính của chúng ta.', syn: ['fiscal status', 'economic condition'], ant: [] },
+      { id: 'v122', album: 'toeic_core', en: 'Workforce', vi: 'Lực lượng lao động', ex: 'A skilled workforce drives innovation.', exVi: 'Lực lượng lao động lành nghề thúc đẩy đổi mới.', syn: ['staff', 'employees', 'labor force'], ant: [] },
+      { id: 'v123', album: 'toeic_core', en: 'Financial stability', vi: 'Sự ổn định tài chính', ex: 'Savings support long-term financial stability.', exVi: 'Tiết kiệm hỗ trợ sự ổn định tài chính lâu dài.', syn: ['fiscal security', 'economic balance'], ant: ['financial instability'] },
+      { id: 'v124', album: 'toeic_core', en: 'Follow up on our conversation', vi: 'Tiếp tục trao đổi về cuộc trò chuyện trước đó', ex: 'I am writing to follow up on our conversation.', exVi: 'Tôi viết thư này để tiếp tục trao đổi về cuộc trò chuyện trước đó.', syn: ['revisit our talk', 'check back in'], ant: [] },
+      { id: 'v125', album: 'toeic_core', en: 'Import the following items', vi: 'Nhập khẩu những mặt hàng sau', ex: 'We import the following items from abroad.', exVi: 'Chúng tôi nhập khẩu những mặt hàng sau từ nước ngoài.', syn: ['bring in these goods', 'ship in items'], ant: ['export these items'] },
+      { id: 'v126', album: 'toeic_core', en: 'Confirm', vi: 'Xác nhận', ex: 'Please confirm your attendance by email.', exVi: 'Vui lòng xác nhận sự tham dự qua email.', syn: ['verify', 'validate', 'affirm'], ant: ['deny', 'refute', 'cancel'] },
+      { id: 'v127', album: 'toeic_core', en: 'Be in stock', vi: 'Có sẵn hàng trong kho', ex: 'The blue model is currently in stock.', exVi: 'Mẫu màu xanh hiện có sẵn hàng trong kho.', syn: ['available', 'on hand'], ant: ['out of stock', 'backordered'] },
+      { id: 'v128', album: 'toeic_core', en: 'Product availability', vi: 'Tình trạng sẵn có của sản phẩm', ex: 'Check product availability on our website.', exVi: 'Kiểm tra tình trạng sẵn có của sản phẩm trên trang web.', syn: ['stock status', 'item availability'], ant: [] },
+      { id: 'v129', album: 'toeic_core', en: 'Expect the items to be shipped', vi: 'Dự kiến hàng hóa được vận chuyển', ex: 'We expect the items to be shipped tomorrow.', exVi: 'Chúng tôi dự kiến hàng hóa được vận chuyển vào ngày mai.', syn: ['anticipate dispatch', 'plan for delivery'], ant: [] },
+      { id: 'v130', album: 'toeic_core', en: 'Be reached at', vi: 'Có thể được liên lạc qua', ex: 'I can be reached at extension 402.', exVi: 'Tôi có thể được liên lạc qua số máy lẻ 402.', syn: ['contacted at', 'reachable via'], ant: [] },
+      { id: 'v131', album: 'toeic_core', en: 'Confirm my order', vi: 'Xác nhận đơn đặt hàng', ex: 'Please confirm my order number 8821.', exVi: 'Vui lòng xác nhận đơn đặt hàng số 8821 của tôi.', syn: ['verify my order', 'approve my order'], ant: ['cancel my order'] },
+      { id: 'v132', album: 'toeic_core', en: 'Send payment', vi: 'Gửi khoản thanh toán', ex: 'Send payment within fifteen days.', exVi: 'Gửi khoản thanh toán trong vòng mười lăm ngày.', syn: ['remit funds', 'make payment'], ant: [] },
+      { id: 'v133', album: 'toeic_core', en: 'Via overnight mail', vi: 'Qua dịch vụ chuyển phát qua đêm', ex: 'The contract arrived via overnight mail.', exVi: 'Hợp đồng đến qua dịch vụ chuyển phát qua đêm.', syn: ['by express courier', 'next-day delivery'], ant: ['standard slow mail'] },
+      { id: 'v134', album: 'toeic_core', en: 'A reduction', vi: 'Sự giảm', ex: 'There is a reduction in shipping fees.', exVi: 'Có sự giảm phí vận chuyển.', syn: ['decrease', 'cut', 'drop'], ant: ['increase', 'rise', 'hike'] },
+      { id: 'v135', album: 'toeic_core', en: 'A refund', vi: 'Sự hoàn tiền', ex: 'Customers can request a refund within 30 days.', exVi: 'Khách hàng có thể yêu cầu hoàn tiền trong 30 ngày.', syn: ['reimbursement', 'repayment'], ant: ['charge', 'payment'] },
+      { id: 'v136', album: 'toeic_core', en: 'An incorrect delivery', vi: 'Sự giao hàng sai', ex: 'We apologize for an incorrect delivery.', exVi: 'Chúng tôi xin lỗi vì sự giao hàng sai.', syn: ['wrong shipment', 'delivery error'], ant: ['accurate delivery'] },
+      { id: 'v137', album: 'toeic_core', en: 'Replace damaged products', vi: 'Thay thế các sản phẩm bị hư hỏng', ex: 'We will replace damaged products for free.', exVi: 'Chúng tôi sẽ thay thế các sản phẩm bị hư hỏng miễn phí.', syn: ['swap broken items', 'substitute damaged goods'], ant: [] },
+      { id: 'v138', album: 'toeic_core', en: 'Mail a confirmation letter', vi: 'Gửi thư xác nhận qua đường bưu điện', ex: 'We will mail a confirmation letter today.', exVi: 'Chúng tôi sẽ gửi thư xác nhận qua đường bưu điện hôm nay.', syn: ['post a confirmation', 'send written notice'], ant: [] },
+      { id: 'v139', album: 'toeic_core', en: 'Fax a purchase order', vi: 'Gửi đơn đặt hàng qua máy fax', ex: 'Please fax a purchase order to our office.', exVi: 'Vui lòng gửi đơn đặt hàng qua máy fax tới văn phòng.', syn: ['send PO by fax', 'transmit order'], ant: [] },
+      { id: 'v140', album: 'toeic_core', en: 'Co-worker', vi: 'Đồng nghiệp', ex: 'My co-worker covered my desk at lunch.', exVi: 'Đồng nghiệp của tôi đã trông bàn làm việc lúc ăn trưa.', syn: ['colleague', 'teammate', 'coworker'], ant: [] },
+      { id: 'v141', album: 'toeic_core', en: 'Financial consultant', vi: 'Chuyên viên tư vấn tài chính', ex: 'A financial consultant advised our startup.', exVi: 'Một chuyên viên tư vấn tài chính đã cố vấn cho startup của chúng tôi.', syn: ['financial advisor', 'wealth planner'], ant: [] },
+      { id: 'v142', album: 'toeic_core', en: 'Employee', vi: 'Nhân viên', ex: 'Every employee completes annual safety training.', exVi: 'Mỗi nhân viên hoàn thành đào tạo an toàn hằng năm.', syn: ['worker', 'staff member', 'personnel'], ant: ['employer', 'manager'] },
+      { id: 'v143', album: 'toeic_core', en: 'Travel agent', vi: 'Nhân viên đại lý du lịch', ex: 'Ask a travel agent for flight options.', exVi: 'Hãy hỏi nhân viên đại lý du lịch về các lựa chọn chuyến bay.', syn: ['travel booking agent', 'tour advisor'], ant: [] },
+      { id: 'v144', album: 'toeic_core', en: 'Get to the hotel', vi: 'Đến khách sạn', ex: 'It takes twenty minutes to get to the hotel.', exVi: 'Mất hai mươi phút để đến khách sạn.', syn: ['arrive at the hotel', 'reach the hotel'], ant: ['leave the hotel'] },
+      { id: 'v145', album: 'toeic_core', en: 'Confirm a client meeting', vi: 'Xác nhận cuộc họp với khách hàng', ex: 'Let us confirm a client meeting for Tuesday.', exVi: 'Hãy xác nhận cuộc họp với khách hàng vào thứ Ba.', syn: ['verify client session', 'lock in meeting'], ant: ['cancel client meeting'] },
+      { id: 'v146', album: 'toeic_core', en: 'Someone in finance', vi: 'Ai đó ở bộ phận tài chính', ex: 'Check with someone in finance about the invoice.', exVi: 'Hãy hỏi ai đó ở bộ phận tài chính về hóa đơn.', syn: ['finance staff', 'accounting rep'], ant: [] },
+      { id: 'v147', album: 'toeic_core', en: 'A report from one\'s last trip', vi: 'Báo cáo từ chuyến công tác gần nhất', ex: 'Attach a report from one\'s last trip.', exVi: 'Đính kèm báo cáo từ chuyến công tác gần nhất.', syn: ['prior trip summary', 'past travel report'], ant: [] },
+      { id: 'v148', album: 'toeic_core', en: 'Report', vi: 'Báo cáo', ex: 'The quarterly report is ready to read.', exVi: 'Báo cáo hằng quý đã sẵn sàng để đọc.', syn: ['summary', 'account', 'brief'], ant: [] },
+      { id: 'v149', album: 'toeic_core', en: 'Get lost', vi: 'Bị lạc mất', ex: 'Use the map so you do not get lost.', exVi: 'Dùng bản đồ để bạn không bị lạc mất.', syn: ['lose one\'s way', 'get disoriented'], ant: ['find one\'s way'] },
+      { id: 'v150', album: 'toeic_core', en: 'Most likely mean', vi: 'Có ý gì', ex: 'What does this phrase most likely mean?', exVi: 'Cụm từ này có ý gì nhiều khả năng nhất?', syn: ['probably signify', 'most likely imply'], ant: [] },
+      { id: 'v151', album: 'toeic_core', en: 'Do someone a favor', vi: 'Giúp đỡ ai đó', ex: 'Could you do someone a favor and print this?', exVi: 'Bạn có thể giúp đỡ ai đó và in tài liệu này không?', syn: ['help someone out', 'lend a hand'], ant: [] },
+      { id: 'v152', album: 'toeic_core', en: 'Probably', vi: 'Có lẽ', ex: 'The train will probably arrive on time.', exVi: 'Chuyến tàu có lẽ sẽ đến đúng giờ.', syn: ['likely', 'perhaps', 'presumably'], ant: ['unlikely', 'doubtfully'] },
+      { id: 'v153', album: 'toeic_core', en: 'Take my shift', vi: 'Làm thay ca làm của tôi', ex: 'Can you take my shift on Thursday?', exVi: 'Bạn có thể làm thay ca làm của tôi vào thứ Năm không?', syn: ['cover my shift', 'fill in for me'], ant: [] },
+      { id: 'v154', album: 'toeic_core', en: 'In exchange', vi: 'Để đổi lại', ex: 'I will help you in exchange for weekend coverage.', exVi: 'Tôi sẽ giúp bạn để đổi lại việc làm thay cuối tuần.', syn: ['in return', 'as a trade'], ant: [] },
+      { id: 'v155', album: 'toeic_core', en: 'Take over a shift', vi: 'Nhận làm thay một ca làm', ex: 'He agreed to take over a shift at night.', exVi: 'Anh ấy đồng ý nhận làm thay một ca làm ban đêm.', syn: ['assume a shift', 'cover a shift'], ant: [] },
+      { id: 'v156', album: 'toeic_core', en: 'Certainly', vi: 'Chắc chắn, tất nhiên', ex: 'Certainly, I can send the file right now.', exVi: 'Chắc chắn rồi, tôi có thể gửi tệp ngay bây giờ.', syn: ['definitely', 'surely', 'of course'], ant: ['uncertainly', 'doubtfully'] },
+      { id: 'v157', album: 'toeic_core', en: 'Update the manager', vi: 'Cập nhật cho người quản lý', ex: 'Remember to update the manager on progress.', exVi: 'Nhớ cập nhật cho người quản lý về tiến độ.', syn: ['inform the manager', 'brief the boss'], ant: [] },
+      { id: 'v158', album: 'toeic_core', en: 'Work schedule', vi: 'Lịch làm việc', ex: 'Check the posted work schedule each week.', exVi: 'Kiểm tra lịch làm việc được đăng mỗi tuần.', syn: ['shift roster', 'work timetable'], ant: [] },
+      { id: 'v159', album: 'toeic_core', en: 'Support a team', vi: 'Cổ vũ một đội', ex: 'Colleagues gathered to support a team at the match.', exVi: 'Đồng nghiệp tập trung để cổ vũ một đội tại trận đấu.', syn: ['cheer for a team', 'back a squad'], ant: ['oppose a team'] },
+      { id: 'v160', album: 'toeic_core', en: 'Exchange work shifts', vi: 'Đổi ca làm việc', ex: 'Staff may exchange work shifts with approval.', exVi: 'Nhân viên có thể đổi ca làm việc khi được phê duyệt.', syn: ['swap shifts', 'trade shifts'], ant: [] },
+      { id: 'v161', album: 'toeic_core', en: 'Price estimate', vi: 'Bản ước tính chi phí', ex: 'Request a price estimate before repairs start.', exVi: 'Hãy yêu cầu bản ước tính chi phí trước khi sửa chữa.', syn: ['cost quote', 'price projection'], ant: [] },
+      { id: 'v162', album: 'toeic_core', en: 'Have something painted', vi: 'Thuê người sơn thứ gì đó', ex: 'We plan to have something painted this spring.', exVi: 'Chúng tôi dự định thuê người sơn thứ gì đó mùa xuân này.', syn: ['hire painters for', 'get painted'], ant: [] },
+      { id: 'v163', album: 'toeic_core', en: 'The whole exterior', vi: 'Toàn bộ phần bên ngoài', ex: 'Weatherproof coating protects the whole exterior.', exVi: 'Lớp sơn chống thời tiết bảo vệ toàn bộ phần bên ngoài.', syn: ['entire outside', 'full outer surface'], ant: ['the interior'] },
+      { id: 'v164', album: 'toeic_core', en: 'Fence', vi: 'Hàng rào', ex: 'A wooden fence surrounds the yard.', exVi: 'Một hàng rào gỗ bao quanh sân.', syn: ['barrier', 'railing', 'palisade'], ant: [] },
+      { id: 'v165', album: 'toeic_core', en: 'Cost me $5,000', vi: 'Tiêu tốn của tôi 5.000 đô la', ex: 'The renovation cost me $5,000 in total.', exVi: 'Việc cải tạo tiêu tốn của tôi 5.000 đô la tổng cộng.', syn: ['priced at $5,000', 'came to $5,000'], ant: [] },
+      { id: 'v166', album: 'toeic_core', en: 'Quite a bit more than expected', vi: 'Cao hơn khá nhiều so với dự kiến', ex: 'The bill was quite a bit more than expected.', exVi: 'Hóa đơn cao hơn khá nhiều so với dự kiến.', syn: ['well above forecast', 'higher than anticipated'], ant: ['less than expected'] },
+      { id: 'v167', album: 'toeic_core', en: 'Cost of paint and supplies', vi: 'Chi phí sơn và vật liệu', ex: 'The quote covers the cost of paint and supplies.', exVi: 'Báo giá bao gồm chi phí sơn và vật liệu.', syn: ['paint and materials cost', 'supply expenses'], ant: [] },
+      { id: 'v168', album: 'toeic_core', en: 'Quote someone a price', vi: 'Báo giá cho ai', ex: 'The contractor will quote someone a price today.', exVi: 'Nhà thầu sẽ báo giá cho ai đó hôm nay.', syn: ['give a price quote', 'estimate a price for'], ant: [] },
+      { id: 'v169', album: 'toeic_core', en: 'Offer a good deal', vi: 'Đưa ra một mức giá tốt', ex: 'The supplier can offer a good deal on bulk orders.', exVi: 'Nhà cung cấp có thể đưa ra một mức giá tốt cho đơn sỉ.', syn: ['give a bargain', 'provide a fair rate'], ant: ['overcharge'] },
+      { id: 'v170', album: 'toeic_core', en: 'A bit of a relief', vi: 'Cảm thấy nhẹ nhõm hơn một chút', ex: 'Hearing the good news was a bit of a relief.', exVi: 'Nghe tin vui khiến tôi cảm thấy nhẹ nhõm hơn một chút.', syn: ['somewhat reassuring', 'a slight comfort'], ant: ['a cause for worry'] },
+      { id: 'v171', album: 'toeic_core', en: 'Additional charges', vi: 'Các khoản phí phát sinh', ex: 'Ask if there are any additional charges.', exVi: 'Hãy hỏi xem có các khoản phí phát sinh nào không.', syn: ['extra fees', 'surcharges', 'add-on costs'], ant: ['included fees'] },
+      { id: 'v172', album: 'toeic_core', en: 'Stay within our budget', vi: 'Nằm trong phạm vi ngân sách', ex: 'We worked hard to stay within our budget.', exVi: 'Chúng tôi làm việc chăm chỉ để nằm trong phạm vi ngân sách.', syn: ['keep on budget', 'avoid overspending'], ant: ['exceed the budget', 'go over budget'] },
+      { id: 'v173', album: 'toeic_core', en: 'Home improvement project', vi: 'Dự án cải tạo nhà cửa', ex: 'Replacing windows is a smart home improvement project.', exVi: 'Thay cửa sổ là một dự án cải tạo nhà cửa thông minh.', syn: ['house renovation', 'home upgrade'], ant: [] },
+      { id: 'v174', album: 'toeic_core', en: 'Including the fence', vi: 'Bao gồm cả hàng rào', ex: 'The estimate covers everything, including the fence.', exVi: 'Bản ước tính bao gồm mọi thứ, bao gồm cả hàng rào.', syn: ['with the fence added', 'fence included'], ant: ['excluding the fence'] },
+      { id: 'v175', album: 'toeic_core', en: 'Relieved', vi: 'Cảm thấy nhẹ nhõm', ex: 'Everyone felt relieved when the test passed.', exVi: 'Mọi người đều cảm thấy nhẹ nhõm khi bài kiểm tra đạt.', syn: ['reassured', 'comforted', 'at ease'], ant: ['anxious', 'worried', 'stressed'] },
+      { id: 'v176', album: 'toeic_core', en: 'Complete on time', vi: 'Hoàn thành đúng hạn', ex: 'Our crew will complete on time.', exVi: 'Đội của chúng tôi sẽ hoàn thành đúng hạn.', syn: ['finish punctually', 'deliver on schedule'], ant: ['miss the deadline', 'fall behind'] },
+      { id: 'v177', album: 'toeic_core', en: 'Cost estimate', vi: 'Bản ước tính chi phí', ex: 'Review the cost estimate before signing.', exVi: 'Xem lại bản ước tính chi phí trước khi ký.', syn: ['price estimate', 'budget projection'], ant: [] },
+      { id: 'v178', album: 'toeic_core', en: 'Culinary adventures', vi: 'Những trải nghiệm ẩm thực', ex: 'The city offers culinary adventures for food lovers.', exVi: 'Thành phố mang đến những trải nghiệm ẩm thực cho người yêu ăn uống.', syn: ['food journeys', 'gastronomic experiences'], ant: [] },
+      { id: 'v179', album: 'toeic_core', en: 'For every taste', vi: 'Phù hợp với mọi khẩu vị', ex: 'The menu has options for every taste.', exVi: 'Thực đơn có các lựa chọn phù hợp với mọi khẩu vị.', syn: ['suiting all palates', 'for all preferences'], ant: [] },
+      { id: 'v180', album: 'toeic_core', en: 'Award-winning chefs', vi: 'Những đầu bếp từng đoạt giải thưởng', ex: 'Award-winning chefs prepare the tasting menu.', exVi: 'Những đầu bếp từng đoạt giải thưởng chuẩn bị thực đơn nếm thử.', syn: ['acclaimed cooks', 'prize-winning chefs'], ant: [] },
+      { id: 'v181', album: 'toeic_core', en: 'A classic dining experience', vi: 'Trải nghiệm dùng bữa mang phong cách cổ điển', ex: 'Candlelight creates a classic dining experience.', exVi: 'Ánh nến tạo nên trải nghiệm dùng bữa mang phong cách cổ điển.', syn: ['traditional meal setting', 'timeless dining'], ant: [] },
+      { id: 'v182', album: 'toeic_core', en: 'Be influenced by regional heritage', vi: 'Chịu ảnh hưởng bởi di sản văn hóa địa phương', ex: 'Local recipes are influenced by regional heritage.', exVi: 'Các công thức địa phương chịu ảnh hưởng bởi di sản văn hóa địa phương.', syn: ['shaped by local tradition', 'rooted in heritage'], ant: [] },
+      { id: 'v183', album: 'toeic_core', en: 'Casual fare', vi: 'Các món ăn theo phong cách bình dân', ex: 'The cafe serves casual fare at lunch.', exVi: 'Quán cà phê phục vụ các món ăn theo phong cách bình dân buổi trưa.', syn: ['informal dishes', 'everyday food'], ant: ['fine dining'] },
+      { id: 'v184', album: 'toeic_core', en: 'Seasonal dishes', vi: 'Các món ăn theo mùa', ex: 'Seasonal dishes highlight fresh harvest ingredients.', exVi: 'Các món ăn theo mùa làm nổi bật nguyên liệu thu hoạch tươi.', syn: ['in-season specials', 'harvest dishes'], ant: [] },
+      { id: 'v185', album: 'toeic_core', en: 'Served on the stone terrace', vi: 'Được phục vụ trên sân hiên lát đá', ex: 'Breakfast is served on the stone terrace.', exVi: 'Bữa sáng được phục vụ trên sân hiên lát đá.', syn: ['offered on stone patio', 'served outdoors'], ant: [] },
+      { id: 'v186', album: 'toeic_core', en: 'Handmade chocolates or pastries', vi: 'Sô-cô-la hoặc bánh ngọt làm thủ công', ex: 'Gift boxes feature handmade chocolates or pastries.', exVi: 'Hộp quà có sô-cô-la hoặc bánh ngọt làm thủ công.', syn: ['artisan sweets', 'handcrafted confections'], ant: ['mass-produced snacks'] },
+      { id: 'v187', album: 'toeic_core', en: 'An ideal vacation destination', vi: 'Điểm đến nghỉ dưỡng lý tưởng', ex: 'The coast is an ideal vacation destination.', exVi: 'Vùng biển là điểm đến nghỉ dưỡng lý tưởng.', syn: ['perfect holiday spot', 'top getaway'], ant: [] },
+      { id: 'v188', album: 'toeic_core', en: 'Career fair', vi: 'Hội chợ việc làm', ex: 'Graduates attended the annual career fair.', exVi: 'Sinh viên tốt nghiệp đã tham dự hội chợ việc làm hằng năm.', syn: ['job expo', 'recruitment fair'], ant: [] },
+      { id: 'v189', album: 'toeic_core', en: 'Biggest event of the year', vi: 'Sự kiện lớn nhất trong năm', ex: 'The expo is our biggest event of the year.', exVi: 'Triển lãm là sự kiện lớn nhất trong năm của chúng tôi.', syn: ['flagship annual event', 'top event of the year'], ant: [] },
+      { id: 'v190', album: 'toeic_core', en: 'Even more participants', vi: 'Nhiều người tham gia hơn nữa', ex: 'This year attracted even more participants.', exVi: 'Năm nay thu hút nhiều người tham gia hơn nữa.', syn: ['more attendees', 'larger turnout'], ant: ['fewer participants'] },
+      { id: 'v191', album: 'toeic_core', en: 'Terrific way', vi: 'Cách tuyệt vời', ex: 'Networking is a terrific way to meet mentors.', exVi: 'Kết nối là cách tuyệt vời để gặp người hướng dẫn.', syn: ['wonderful method', 'great way'], ant: ['poor way'] },
+      { id: 'v192', album: 'toeic_core', en: 'Throughout the state', vi: 'Khắp tiểu bang', ex: 'Employers joined from throughout the state.', exVi: 'Nhà tuyển dụng tham gia từ khắp tiểu bang.', syn: ['across the state', 'statewide'], ant: [] },
+      { id: 'v193', album: 'toeic_core', en: 'Open to the public', vi: 'Mở cửa cho công chúng', ex: 'The gallery exhibit is open to the public.', exVi: 'Triển lãm phòng trưng bày mở cửa cho công chúng.', syn: ['publicly accessible', 'open to everyone'], ant: ['private', 'members-only'] },
+      { id: 'v194', album: 'toeic_core', en: 'Receive free admission', vi: 'Được miễn phí vé vào cửa', ex: 'Students receive free admission with ID.', exVi: 'Sinh viên được miễn phí vé vào cửa khi có thẻ.', syn: ['get free entry', 'enter at no cost'], ant: ['pay admission'] },
+      { id: 'v195', album: 'toeic_core', en: 'List of events', vi: 'Danh sách các sự kiện', ex: 'See the full list of events online.', exVi: 'Xem danh sách các sự kiện đầy đủ trực tuyến.', syn: ['event schedule', 'agenda'], ant: [] },
+      { id: 'v196', album: 'toeic_core', en: 'This year\'s fair', vi: 'Hội chợ năm nay', ex: 'Registration for this year\'s fair closes soon.', exVi: 'Đăng ký cho hội chợ năm nay sớm đóng.', syn: ['this year\'s expo', 'current year\'s fair'], ant: [] },
+      { id: 'v197', album: 'toeic_core', en: 'Enclosure', vi: 'Tài liệu đính kèm', ex: 'Please find the schedule in the enclosure.', exVi: 'Vui lòng xem lịch trình trong tài liệu đính kèm.', syn: ['attachment', 'enclosed document'], ant: [] },
+      { id: 'v198', album: 'toeic_core', en: 'Collect paper', vi: 'Thu thập giấy', ex: 'Staff collect paper for recycling every Friday.', exVi: 'Nhân viên thu thập giấy để tái chế mỗi thứ Sáu.', syn: ['gather paper', 'pick up sheets'], ant: ['scatter paper'] },
+      { id: 'v199', album: 'toeic_core', en: 'Make a copy', vi: 'Sao chép, in bản sao', ex: 'Make a copy of the signed form.', exVi: 'Hãy sao chép in bản sao của biểu mẫu đã ký.', syn: ['duplicate', 'photocopy', 'reproduce'], ant: [] },
+      { id: 'v200', album: 'toeic_core', en: 'Press a button', vi: 'Ấn nút', ex: 'Press a button to print the receipt.', exVi: 'Ấn nút để in biên lai.', syn: ['push a button', 'tap a key'], ant: [] },
+      { id: 'v201', album: 'toeic_core', en: 'Turn on the light', vi: 'Bật đèn', ex: 'Turn on the light before reading.', exVi: 'Bật đèn trước khi đọc.', syn: ['switch on the light', 'illuminate'], ant: ['turn off the light', 'switch off'] },
+      { id: 'v202', album: 'toeic_core', en: 'Line up', vi: 'Xếp hàng', ex: 'Customers line up outside before opening.', exVi: 'Khách hàng xếp hàng bên ngoài trước khi mở cửa.', syn: ['queue up', 'form a line'], ant: ['disperse'] },
+      { id: 'v203', album: 'toeic_core', en: 'Try on a coat', vi: 'Thử mặc áo khoác', ex: 'She went to the fitting room to try on a coat.', exVi: 'Cô ấy vào phòng thử đồ để thử mặc áo khoác.', syn: ['test fit a coat', 'put on a coat'], ant: ['take off a coat'] },
+      { id: 'v104b', album: 'toeic_core', en: 'Attract customers', vi: 'Thu hút khách hàng', ex: 'Window displays help attract customers.', exVi: 'Trưng bày tủ kính giúp thu hút khách hàng.', syn: ['draw shoppers', 'appeal to buyers'], ant: ['drive away customers', 'repel buyers'] },
+      { id: 'v205', album: 'toeic_core', en: 'Sportswear', vi: 'Quần áo thể thao', ex: 'The second floor sells sportswear and shoes.', exVi: 'Tầng hai bán quần áo thể thao và giày.', syn: ['athletic wear', 'activewear', 'gym clothes'], ant: ['formal wear'] },
+      { id: 'v206', album: 'toeic_core', en: 'Pick up merchandise', vi: 'Chọn, lấy hàng hóa', ex: 'Shoppers pick up merchandise from the shelves.', exVi: 'Người mua chọn lấy hàng hóa từ các kệ.', syn: ['grab items', 'collect goods'], ant: ['put back items'] },
+      { id: 'v207', album: 'toeic_core', en: 'Point at', vi: 'Chỉ vào', ex: 'The guide pointed at the historic tower.', exVi: 'Hướng dẫn viên chỉ vào tòa tháp lịch sử.', syn: ['indicate', 'gesture toward'], ant: [] },
+      { id: 'v208', album: 'toeic_core', en: 'Stroller', vi: 'Xe đẩy em bé', ex: 'Park the stroller near the entrance.', exVi: 'Đỗ xe đẩy em bé gần lối vào.', syn: ['baby carriage', 'pushchair', 'pram'], ant: [] },
+      { id: 'v209', album: 'toeic_core', en: 'Wear a helmet', vi: 'Đội mũ bảo hiểm', ex: 'Cyclists must wear a helmet on the trail.', exVi: 'Người đi xe đạp phải đội mũ bảo hiểm trên đường mòn.', syn: ['put on protective headgear', 'helmet up'], ant: [] },
+      { id: 'v210', album: 'toeic_core', en: 'Carry wooden shelves', vi: 'Mang các kệ gỗ', ex: 'Two workers carry wooden shelves inside.', exVi: 'Hai công nhân mang các kệ gỗ vào trong.', syn: ['haul wood shelves', 'transport shelves'], ant: [] },
+      { id: 'v211', album: 'toeic_core', en: 'Operate', vi: 'Vận hành', ex: 'Only trained staff may operate the forklift.', exVi: 'Chỉ nhân viên được đào tạo mới được vận hành xe nâng.', syn: ['run', 'work', 'control'], ant: ['shut down', 'halt'] },
+      { id: 'v212', album: 'toeic_core', en: 'Wrap boxes', vi: 'Bọc, đóng gói các hộp', ex: 'Volunteers wrap boxes for shipping.', exVi: 'Tình nguyện viên bọc đóng gói các hộp để vận chuyển.', syn: ['pack boxes', 'cover parcels'], ant: ['unwrap boxes', 'unpack'] },
+      { id: 'v213', album: 'toeic_core', en: 'Plastic', vi: 'Nhựa', ex: 'We switched from plastic to paper bags.', exVi: 'Chúng tôi chuyển từ túi nhựa sang túi giấy.', syn: ['polymer', 'synthetic material'], ant: [] },
+      { id: 'v214', album: 'toeic_core', en: 'Lean on the door', vi: 'Dựa vào cửa', ex: 'Please do not lean on the glass door.', exVi: 'Vui lòng không dựa vào cửa kính.', syn: ['rest against the door', 'prop against'], ant: [] },
+      { id: 'v215', album: 'toeic_core', en: 'Projector', vi: 'Máy chiếu', ex: 'Set up the projector before the talk.', exVi: 'Thiết lập máy chiếu trước buổi nói chuyện.', syn: ['slide projector', 'display unit'], ant: [] },
+      { id: 'v216', album: 'toeic_core', en: 'Deliver a presentation', vi: 'Thuyết trình', ex: 'She will deliver a presentation on sales.', exVi: 'Cô ấy sẽ thuyết trình về doanh số.', syn: ['give a talk', 'present slides'], ant: [] },
+      { id: 'v217', album: 'toeic_core', en: 'Safety', vi: 'Sự an toàn', ex: 'Safety comes first in every operation.', exVi: 'Sự an toàn luôn đặt lên hàng đầu trong mọi hoạt động.', syn: ['security', 'protection', 'well-being'], ant: ['danger', 'hazard', 'risk'] },
+      { id: 'v218', album: 'toeic_core', en: 'Hang the sign', vi: 'Treo tấm biển', ex: 'Hang the sign near the reception desk.', exVi: 'Treo tấm biển gần quầy lễ tân.', syn: ['mount the notice', 'put up the sign'], ant: ['take down the sign'] },
+      { id: 'v219', album: 'toeic_core', en: 'Sweep the floor', vi: 'Quét sàn', ex: 'Sweep the floor after closing time.', exVi: 'Quét sàn sau giờ đóng cửa.', syn: ['brush the floor', 'clean the floor'], ant: [] },
+      { id: 'v220', album: 'toeic_core', en: 'Wipe down the table', vi: 'Lau sạch mặt bàn', ex: 'Wipe down the table with a damp cloth.', exVi: 'Lau sạch mặt bàn bằng khăn ẩm.', syn: ['clean the tabletop', 'wipe the table'], ant: [] },
+      { id: 'v221', album: 'toeic_core', en: 'Stack the chairs', vi: 'Xếp chồng các ghế', ex: 'Stack the chairs in the corner after class.', exVi: 'Xếp chồng các ghế ở góc phòng sau buổi học.', syn: ['pile up chairs', 'stack seating'], ant: ['unstack chairs', 'spread out'] },
+      { id: 'v222', album: 'toeic_core', en: 'Load a truck', vi: 'Chất hàng lên xe tải', ex: 'Workers load a truck at the loading bay.', exVi: 'Công nhân chất hàng lên xe tải ở khu bốc dỡ.', syn: ['fill a truck', 'pack a lorry'], ant: ['unload a truck'] },
+      { id: 'v223', album: 'toeic_core', en: 'Unload the goods', vi: 'Dỡ hàng hóa xuống', ex: 'They unload the goods onto pallets.', exVi: 'Họ dỡ hàng hóa xuống các pallet.', syn: ['offload cargo', 'empty shipments'], ant: ['load the goods'] },
+      { id: 'v224', album: 'toeic_core', en: 'Reach for an item', vi: 'Với tay lấy một món đồ', ex: 'She reached for an item on the top shelf.', exVi: 'Cô ấy với tay lấy một món đồ trên kệ cao nhất.', syn: ['stretch for an item', 'grab an item'], ant: [] },
+      { id: 'v225', album: 'toeic_core', en: 'Arrange the furniture', vi: 'Sắp xếp đồ nội thất', ex: 'Arrange the furniture for a spacious feel.', exVi: 'Sắp xếp đồ nội thất để tạo cảm giác rộng rãi.', syn: ['organize furniture', 'layout furnishings'], ant: [] },
+      { id: 'v226', album: 'toeic_core', en: 'Surround', vi: 'Bao quanh', ex: 'Gardens surround the hotel courtyard.', exVi: 'Khu vườn bao quanh sân trong của khách sạn.', syn: ['enclose', 'encircle', 'border'], ant: [] },
+      { id: 'v227', album: 'toeic_core', en: 'Scaffolding', vi: 'Giàn giáo', ex: 'Scaffolding was erected around the facade.', exVi: 'Giàn giáo được dựng quanh mặt tiền.', syn: ['staging', 'work platform'], ant: [] },
+      { id: 'v228', album: 'toeic_core', en: 'Daily nonstop flights', vi: 'Các chuyến bay thẳng hằng ngày', ex: 'The airline launched daily nonstop flights.', exVi: 'Hãng hàng không mở các chuyến bay thẳng hằng ngày.', syn: ['daily direct flights', 'nonstop daily service'], ant: ['connecting flights'] },
+      { id: 'v229', album: 'toeic_core', en: 'Undergo repair', vi: 'Trải qua quá trình sửa chữa', ex: 'The bridge will undergo repair next month.', exVi: 'Cây cầu sẽ trải qua quá trình sửa chữa vào tháng tới.', syn: ['be repaired', 'receive maintenance'], ant: [] },
+      { id: 'v230', album: 'toeic_core', en: 'Proceed straight', vi: 'Tiếp tục đi thẳng', ex: 'Proceed straight for two blocks.', exVi: 'Tiếp tục đi thẳng hai khu nhà.', syn: ['go straight ahead', 'continue straight'], ant: ['turn back'] },
+      { id: 'v231', album: 'toeic_core', en: 'Without stopping', vi: 'Không dừng lại', ex: 'The shuttle runs without stopping at night.', exVi: 'Xe trung chuyển chạy không dừng lại vào ban đêm.', syn: ['continuously', 'nonstop', 'straight through'], ant: ['with stops', 'intermittently'] },
+      { id: 'v232', album: 'toeic_core', en: 'Participation', vi: 'Sự tham gia trong năm nay', ex: 'Participation in the charity run grew.', exVi: 'Sự tham gia chạy từ thiện năm nay tăng lên.', syn: ['involvement', 'turnout'], ant: ['non-participation'] },
+      { id: 'v233', album: 'toeic_core', en: 'The largest ever', vi: 'Lớn nhất từ trước đến nay', ex: 'This conference is the largest ever.', exVi: 'Hội nghị này lớn nhất từ trước đến nay.', syn: ['biggest on record', 'record-setting size'], ant: ['smallest ever'] },
+      { id: 'v234', album: 'toeic_core', en: 'Return', vi: 'Gửi lại', ex: 'Please return the signed form by Friday.', exVi: 'Vui lòng gửi lại biểu mẫu đã ký trước thứ Sáu.', syn: ['send back', 'submit back'], ant: ['retain', 'keep'] },
+      { id: 'v235', album: 'toeic_core', en: 'The signed copy of the agreement', vi: 'Bản thỏa thuận đã ký', ex: 'Keep the signed copy of the agreement.', exVi: 'Hãy giữ bản thỏa thuận đã ký.', syn: ['executed contract', 'signed agreement'], ant: ['unsigned draft'] },
+      { id: 'v236', album: 'toeic_core', en: 'Rental agreement', vi: 'Hợp đồng thuê nhà', ex: 'Read the rental agreement before signing.', exVi: 'Đọc hợp đồng thuê nhà trước khi ký.', syn: ['lease contract', 'tenancy agreement'], ant: [] },
+      { id: 'v237', album: 'toeic_core', en: 'Apartment manager\'s office', vi: 'Văn phòng quản lý căn hộ', ex: 'Pick up keys at the apartment manager\'s office.', exVi: 'Nhận chìa khóa tại văn phòng quản lý căn hộ.', syn: ['leasing office', 'building management desk'], ant: [] },
+      { id: 'v238', album: 'toeic_core', en: 'Enclosed envelope', vi: 'Phong bì đính kèm', ex: 'Mail the check in the enclosed envelope.', exVi: 'Gửi séc trong phong bì đính kèm.', syn: ['included envelope', 'attached envelope'], ant: [] },
+      { id: 'v239', album: 'toeic_core', en: 'Be encouraged', vi: 'Được khuyến khích', ex: 'Staff are encouraged to share ideas.', exVi: 'Nhân viên được khuyến khích chia sẻ ý tưởng.', syn: ['urged', 'supported', 'motivated'], ant: ['discouraged', 'deterred'] },
+      { id: 'v240', album: 'toeic_core', en: 'Advertising strategy', vi: 'Chiến lược quảng cáo', ex: 'We refined our advertising strategy for autumn.', exVi: 'Chúng tôi tinh chỉnh chiến lược quảng cáo cho mùa thu.', syn: ['ad plan', 'marketing campaign plan'], ant: [] },
+      { id: 'v241', album: 'toeic_core', en: 'A comprehensive strategy', vi: 'Một chiến lược toàn diện', ex: 'They built a comprehensive strategy for growth.', exVi: 'Họ xây dựng một chiến lược toàn diện cho tăng trưởng.', syn: ['thorough plan', 'all-around strategy'], ant: ['partial plan', 'narrow approach'] },
+      { id: 'v242', album: 'toeic_core', en: 'Decrease', vi: 'Giảm', ex: 'Energy use decreased after upgrading lights.', exVi: 'Mức dùng năng lượng giảm sau khi nâng cấp đèn.', syn: ['drop', 'decline', 'reduce'], ant: ['increase', 'rise', 'grow'] },
+      { id: 'v243', album: 'toeic_core', en: 'Transportation costs', vi: 'Chi phí vận chuyển', ex: 'Fuel prices affect transportation costs.', exVi: 'Giá nhiên liệu ảnh hưởng chi phí vận chuyển.', syn: ['shipping costs', 'freight expenses'], ant: [] },
+      { id: 'v244', album: 'toeic_core', en: 'Become familiar with', vi: 'Làm quen với', ex: 'New hires become familiar with safety rules.', exVi: 'Nhân viên mới làm quen với quy tắc an toàn.', syn: ['get used to', 'learn about', 'acquaint oneself with'], ant: ['be unfamiliar with'] },
+      { id: 'v245', album: 'toeic_core', en: 'Competitor', vi: 'Đối thủ cạnh tranh', ex: 'Every competitor launched a similar app.', exVi: 'Mọi đối thủ cạnh tranh đều ra mắt ứng dụng tương tự.', syn: ['rival', 'challenger', 'competitor firm'], ant: ['partner', 'ally'] },
+      { id: 'v246', album: 'toeic_core', en: 'Purchase of real estate', vi: 'Việc mua bất động sản', ex: 'The purchase of real estate requires legal review.', exVi: 'Việc mua bất động sản đòi hỏi xem xét pháp lý.', syn: ['property acquisition', 'buying real estate'], ant: ['sale of real estate'] },
+      { id: 'v247', album: 'toeic_core', en: 'A safe investment', vi: 'Một khoản đầu tư an toàn', ex: 'Government bonds are often a safe investment.', exVi: 'Trái phiếu chính phủ thường là một khoản đầu tư an toàn.', syn: ['low-risk investment', 'secure investment'], ant: ['risky investment'] },
+      { id: 'v248', album: 'toeic_core', en: 'Risky', vi: 'Rủi ro', ex: 'Unverified trades can be risky.', exVi: 'Các giao dịch chưa xác minh có thể rủi ro.', syn: ['hazardous', 'uncertain', 'speculative'], ant: ['safe', 'secure', 'low-risk'] },
+      { id: 'v249', album: 'toeic_core', en: 'Initially', vi: 'Ban đầu', ex: 'Initially, the pilot ran in two branches.', exVi: 'Ban đầu, chương trình thí điểm chạy ở hai chi nhánh.', syn: ['at first', 'originally', 'in the beginning'], ant: ['finally', 'ultimately', 'eventually'] },
+      { id: 'v250', album: 'toeic_core', en: 'Real estate investment', vi: 'Đầu tư bất động sản', ex: 'Real estate investment demands careful research.', exVi: 'Đầu tư bất động sản đòi hỏi nghiên cứu kỹ lưỡng.', syn: ['property investment', 'realty investing'], ant: [] },
+      { id: 'v251', album: 'toeic_core', en: 'Conveniently located', vi: 'Được đặt ở vị trí thuận tiện', ex: 'The hotel is conveniently located near the station.', exVi: 'Khách sạn được đặt ở vị trí thuận tiện gần nhà ga.', syn: ['well-situated', 'easily accessible'], ant: ['remotely located', 'inconveniently placed'] }
+    ];
+
+    // Pre-made Pastel "Loang Loang" (watercolor wash) palettes
+    const PASTEL_SWATCHES = [
+      { id: 'rose-sky', w1: '#fde2e4', w2: '#e2ece9', w3: '#dfe7fd', w4: '#fff1e6' },
+      { id: 'peach-mint', w1: '#ffddd2', w2: '#d8f3dc', w3: '#e0fbfc', w4: '#fefae0' },
+      { id: 'lilac-breeze', w1: '#e8dff5', w2: '#fce1e4', w3: '#ddedea', w4: '#fcf4dd' },
+      { id: 'lemon-cloud', w1: '#fff3b0', w2: '#e0f2fe', w3: '#f3e8ff', w4: '#fce7f3' },
+      { id: 'sage-sand', w1: '#d8e2dc', w2: '#ece4db', w3: '#ffe5d9', w4: '#e2ece9' }
+    ];
+
+    // Kid-friendly cartoon mascot presets (inline SVG)
+    const MASCOT_PRESETS = [
+      {
+        id: 'duck',
+        svg: `<svg viewBox="0 0 64 64" class="w-9 h-9"><circle cx="32" cy="36" r="18" fill="#fde68a"/><circle cx="32" cy="22" r="13" fill="#fef08a"/><circle cx="27" cy="20" r="2.3" fill="#1e293b"/><circle cx="37" cy="20" r="2.3" fill="#1e293b"/><ellipse cx="32" cy="25" rx="5" ry="3" fill="#fb923c"/><path d="M24 11 L32 4 L40 11 Z" fill="#93c5fd"/><circle cx="22" cy="23" r="2.5" fill="#fda4af" opacity="0.7"/><circle cx="42" cy="23" r="2.5" fill="#fda4af" opacity="0.7"/></svg>`
+      },
+      {
+        id: 'frog',
+        svg: `<svg viewBox="0 0 64 64" class="w-9 h-9"><circle cx="22" cy="18" r="7" fill="#86efac"/><circle cx="42" cy="18" r="7" fill="#86efac"/><circle cx="22" cy="18" r="3" fill="#1e293b"/><circle cx="42" cy="18" r="3" fill="#1e293b"/><ellipse cx="32" cy="36" r="19" ry="15" fill="#86efac"/><path d="M25 38 Q32 44 39 38" stroke="#1e293b" stroke-width="2.5" fill="none" stroke-linecap="round"/><polygon points="27,46 37,52 37,46 27,52" fill="#fdba74"/></svg>`
+      },
+      {
+        id: 'bunny',
+        svg: `<svg viewBox="0 0 64 64" class="w-9 h-9"><ellipse cx="24" cy="16" rx="5" ry="13" fill="#fbcfe8"/><ellipse cx="40" cy="16" rx="5" ry="13" fill="#fbcfe8"/><circle cx="32" cy="37" r="16" fill="#fce7f3"/><circle cx="27" cy="35" r="2.2" fill="#1e293b"/><circle cx="37" cy="35" r="2.2" fill="#1e293b"/><circle cx="32" cy="39" r="2.5" fill="#f472b6"/><path d="M28 43 Q32 46 36 43" stroke="#1e293b" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`
+      },
+      {
+        id: 'bear',
+        svg: `<svg viewBox="0 0 64 64" class="w-9 h-9"><circle cx="19" cy="21" r="6" fill="#fed7aa"/><circle cx="45" cy="21" r="6" fill="#fed7aa"/><circle cx="32" cy="35" r="17" fill="#ffedd5"/><circle cx="26" cy="33" r="2.2" fill="#1e293b"/><circle cx="38" cy="33" r="2.2" fill="#1e293b"/><ellipse cx="32" cy="38" rx="4.5" ry="3.2" fill="#fdba74"/><circle cx="32" cy="37" r="1.8" fill="#1e293b"/></svg>`
+      }
+    ];
+
+    // Bilingual dictionary (VI / EN) — concise, minimal labels
+    const I18N = {
+      vi: {
+        tabFlashcards: 'Học Flashcard',
+        tabPractice: 'Kiểm tra & Bài tập',
+        tabAlbums: 'Album & Thêm từ',
+        filterAll: 'Tất cả',
+        statusMastered: 'Thuộc',
+        statusUnlearned: 'Chưa thuộc',
+        statusReview: 'Cần ôn tập',
+        cardProgress: 'Thẻ',
+        tapToFlip: 'Nhấn hoặc dùng phím mũi tên để lật thẻ',
+        synonymsLabel: 'Đồng nghĩa',
+        antonymsLabel: 'Trái nghĩa',
+        prevBtn: 'Trước',
+        flipBtn: 'Lật thẻ',
+        shuffleBtn: 'Trộn thẻ',
+        nextBtn: 'Sau',
+        modeListening: 'Nghe',
+        modeSpeaking: 'Nói',
+        modeWriting: 'Viết',
+        modeMatching: 'Nối từ',
+        modeAssembly: 'Ghép chữ',
+        modeApplied: 'Bài tập ứng dụng',
+        newAlbumTitle: 'Tạo Album Flashcard mới',
+        newAlbumPlaceholder: 'Tên album mới...',
+        manualAddTitle: 'Nhập từ vựng thủ công',
+        fieldEnglish: 'Tiếng Anh',
+        fieldVietnamese: 'Nghĩa tiếng Việt',
+        fieldExample: 'Ví dụ',
+        targetAlbumLabel: 'Album',
+        addCardBtn: 'Thêm thẻ',
+        smartAiTitle: 'Nhập thông minh AI',
+        smartAiPlaceholder: 'Dán danh sách hoặc đoạn ghi chú, ví dụ:\nNegotiate - Thương lượng | syn: bargain | ant: refuse\nCollaborate - Hợp tác',
+        smartAiGenerate: 'Tạo thẻ',
+        smartAiDone: 'Đã tạo {n} thẻ mới',
+        mascotModalTitle: 'Ảnh hoạt hình',
+        mascotUrlPlaceholder: 'Dán liên kết ảnh (URL)...',
+        uploadImageBtn: 'Tải ảnh',
+        applyBtn: 'Áp dụng',
+        albumToeic: 'TOEIC (Buổi 14–23)',
+        albumCustomPrefix: 'Album',
+        checkBtn: 'Kiểm tra',
+        nextQuestionBtn: 'Tiếp theo',
+        correctMsg: 'Chính xác',
+        incorrectMsg: 'Chưa đúng',
+        speakPrompt: 'Nhấn loa để nghe và đọc to từ này',
+        speakStartBtn: 'Nói',
+        speakMatchedMsg: 'Phát âm khớp',
+        speakFallbackMsg: 'Hãy tự đối chiếu phát âm với bản mẫu',
+        typePlaceholder: 'Nhập từ tiếng Anh...',
+        assemblyResetBtn: 'Làm lại',
+        noCardsMsg: 'Chưa có thẻ trong bộ lọc này',
+        noneText: '—'
+      },
+      en: {
+        tabFlashcards: 'Flashcards',
+        tabPractice: 'Practice & Quiz',
+        tabAlbums: 'Albums & Add',
+        filterAll: 'All',
+        statusMastered: 'Mastered',
+        statusUnlearned: 'Unlearned',
+        statusReview: 'Needs Review',
+        cardProgress: 'Card',
+        tapToFlip: 'Tap or use arrow keys to flip',
+        synonymsLabel: 'Synonyms',
+        antonymsLabel: 'Antonyms',
+        prevBtn: 'Prev',
+        flipBtn: 'Flip',
+        shuffleBtn: 'Shuffle',
+        nextBtn: 'Next',
+        modeListening: 'Listening',
+        modeSpeaking: 'Speaking',
+        modeWriting: 'Writing',
+        modeMatching: 'Matching',
+        modeAssembly: 'Assembly',
+        modeApplied: 'Applied Quiz',
+        newAlbumTitle: 'New Flashcard Album',
+        newAlbumPlaceholder: 'New album name...',
+        manualAddTitle: 'Manual Vocabulary',
+        fieldEnglish: 'English',
+        fieldVietnamese: 'Vietnamese Meaning',
+        fieldExample: 'Example',
+        targetAlbumLabel: 'Album',
+        addCardBtn: 'Add Card',
+        smartAiTitle: 'Smart AI Parser',
+        smartAiPlaceholder: 'Paste notes or list, e.g.:\nNegotiate - Thương lượng | syn: bargain | ant: refuse\nCollaborate - Hợp tác',
+        smartAiGenerate: 'Generate',
+        smartAiDone: 'Created {n} cards',
+        mascotModalTitle: 'Cartoon Avatar',
+        mascotUrlPlaceholder: 'Paste image URL...',
+        uploadImageBtn: 'Upload',
+        applyBtn: 'Apply',
+        albumToeic: 'TOEIC (Sessions 14–23)',
+        albumCustomPrefix: 'Album',
+        checkBtn: 'Check',
+        nextQuestionBtn: 'Next',
+        correctMsg: 'Correct',
+        incorrectMsg: 'Incorrect',
+        speakPrompt: 'Tap speaker to listen and say the word aloud',
+        speakStartBtn: 'Speak',
+        speakMatchedMsg: 'Pronunciation matched',
+        speakFallbackMsg: 'Compare your pronunciation with the audio',
+        typePlaceholder: 'Type English word or phrase...',
+        assemblyResetBtn: 'Reset',
+        noCardsMsg: 'No cards match this filter',
+        noneText: '—'
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 2. PERSISTENT STATE & STORAGE (localStorage)
+     * =========================================================================
+     */
+    const STORAGE_KEY = 'ENGLISH_APP_STATE_V1';
+
+    function getDefaultState() {
+      return {
+        lang: 'vi',
+        theme: 'light',
+        swatchId: 'rose-sky',
+        customColor: null,
+        mascot: { type: 'preset', value: 'duck' },
+        activeTab: 'flashcards',
+        activePracticeMode: 'listening',
+        selectedAlbum: 'all',
+        statusFilter: 'all',
+        cardIndex: 0,
+        isFlipped: false,
+        streak: { count: 1, lastDate: new Date().toISOString().slice(0, 10) },
+        albums: [{ id: 'toeic_core', nameKey: 'albumToeic', name: 'TOEIC (Buổi 14–23)' }],
+        cards: INITIAL_VOCAB,
+        progress: {} // cardId -> 'mastered' | 'unlearned' | 'review'
+      };
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          mascot: { ...def.mascot, ...(parsed.mascot || {}) },
+          streak: { ...def.streak, ...(parsed.streak || {}) },
+          albums: Array.isArray(parsed.albums) && parsed.albums.length ? parsed.albums : def.albums,
+          cards: Array.isArray(parsed.cards) && parsed.cards.length ? parsed.cards : def.cards,
+          progress: parsed.progress && typeof parsed.progress === 'object' ? parsed.progress : {}
+        };
+      } catch (err) {
+        console.error('Failed to load state:', err);
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.error('Failed to save state:', err);
+      }
+    }
+
+    function bumpStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.streak.lastDate !== today) {
+        const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+        state.streak.count = state.streak.lastDate === yesterday ? (state.streak.count || 0) + 1 : 1;
+        state.streak.lastDate = today;
+        saveState();
+      }
+      document.getElementById('streakCount').textContent = state.streak.count || 0;
+    }
+
+    function t(key, params = {}) {
+      const dict = I18N[state.lang] || I18N.vi;
+      let str = dict[key] || I18N.vi[key] || key;
+      Object.entries(params).forEach(([k, v]) => {
+        str = str.replace(`{${k}}`, v);
+      });
+      return str;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 2200);
+    }
+
+    /**
+     * =========================================================================
+     * 3. SPEECH SYNTHESIS (LOA NGHE) & SPEECH RECOGNITION (NÓI)
+     * =========================================================================
+     */
+    function speakEnglish(text) {
+      if (!text) return;
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'en-US';
+          utter.rate = 0.95;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (err) {
+        console.warn('TTS unavailable:', err);
+      }
+    }
+
+    function recognizeEnglishSpeech(expectedText, onResult) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        onResult(false, '', true);
+        return;
+      }
+      try {
+        const rec = new SpeechRec();
+        rec.lang = 'en-US';
+        rec.interimResults = false;
+        rec.maxAlternatives = 3;
+        rec.onresult = (ev) => {
+          const transcripts = Array.from(ev.results[0] || []).map((r) => (r.transcript || '').toLowerCase().trim());
+          const target = expectedText.toLowerCase().trim();
+          const matched = transcripts.some((tr) => tr.includes(target) || target.includes(tr) || similarityScore(tr, target) >= 0.65);
+          onResult(matched, transcripts[0] || '', false);
+        };
+        rec.onerror = () => onResult(false, '', true);
+        rec.start();
+      } catch (err) {
+        onResult(false, '', true);
+      }
+    }
+
+    function similarityScore(a, b) {
+      if (!a || !b) return 0;
+      const setA = new Set(a.split(/\s+/));
+      const setB = new Set(b.split(/\s+/));
+      let overlap = 0;
+      setA.forEach((w) => { if (setB.has(w)) overlap++; });
+      return overlap / Math.max(setA.size, setB.size, 1);
+    }
+
+    /**
+     * =========================================================================
+     * 4. THEME, PASTEL WASH ("LOANG LOANG"), LANGUAGE & MASCOT
+     * =========================================================================
+     */
+    function applyThemeAndPastel() {
+      const root = document.documentElement;
+      if (state.theme === 'dark') {
+        root.classList.add('dark');
+        document.getElementById('themeIcon').textContent = '☀️';
+      } else {
+        root.classList.remove('dark');
+        document.getElementById('themeIcon').textContent = '🌙';
+      }
+
+      if (state.customColor) {
+        const hex = state.customColor;
+        root.style.setProperty('--wash-1', hex);
+        root.style.setProperty('--wash-2', mixHex(hex, '#e2ece9', 0.55));
+        root.style.setProperty('--wash-3', mixHex(hex, '#dfe7fd', 0.55));
+        root.style.setProperty('--wash-4', mixHex(hex, '#fff1e6', 0.45));
+      } else {
+        const sw = PASTEL_SWATCHES.find((s) => s.id === state.swatchId) || PASTEL_SWATCHES[0];
+        root.style.setProperty('--wash-1', sw.w1);
+        root.style.setProperty('--wash-2', sw.w2);
+        root.style.setProperty('--wash-3', sw.w3);
+        root.style.setProperty('--wash-4', sw.w4);
+      }
+
+      renderSwatches();
+      renderMascot();
+    }
+
+    function mixHex(hexA, hexB, ratio) {
+      const parse = (h) => [
+        parseInt(h.slice(1, 3), 16),
+        parseInt(h.slice(3, 5), 16),
+        parseInt(h.slice(5, 7), 16)
+      ];
+      const [r1, g1, b1] = parse(hexA);
+      const [r2, g2, b2] = parse(hexB);
+      const r = Math.round(r1 * (1 - ratio) + r2 * ratio);
+      const g = Math.round(g1 * (1 - ratio) + g2 * ratio);
+      const b = Math.round(b1 * (1 - ratio) + b2 * ratio);
+      return `#${[r, g, b].map((x) => x.toString(16).padStart(2, '0')).join('')}`;
+    }
+
+    function renderSwatches() {
+      const container = document.getElementById('swatchContainer');
+      container.innerHTML = '';
+      PASTEL_SWATCHES.forEach((sw) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `swatch-btn ${!state.customColor && state.swatchId === sw.id ? 'active' : ''}`;
+        btn.style.background = `radial-gradient(circle at 25% 25%, ${sw.w1}, ${sw.w3} 65%, ${sw.w2})`;
+        btn.setAttribute('aria-label', sw.id);
+        btn.addEventListener('click', () => {
+          state.customColor = null;
+          state.swatchId = sw.id;
+          saveState();
+          applyThemeAndPastel();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderMascot() {
+      const box = document.getElementById('mascotDisplay');
+      if (state.mascot.type === 'custom' && state.mascot.value) {
+        box.innerHTML = `<img src="${escapeAttr(state.mascot.value)}" alt="Mascot" class="w-full h-full object-cover" onerror="this.style.display='none'" />`;
+      } else {
+        const preset = MASCOT_PRESETS.find((p) => p.id === state.mascot.value) || MASCOT_PRESETS[0];
+        box.innerHTML = preset.svg;
+      }
+    }
+
+    function openMascotModal() {
+      const modal = document.getElementById('mascotModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const grid = document.getElementById('mascotPresetGrid');
+      grid.innerHTML = '';
+      MASCOT_PRESETS.forEach((p) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSelected = state.mascot.type === 'preset' && state.mascot.value === p.id;
+        btn.className = `p-2.5 rounded-2xl glass-elevated flex items-center justify-center hover:scale-105 transition-transform ${isSelected ? 'ring-2 ring-indigo-500' : ''}`;
+        btn.innerHTML = p.svg;
+        btn.addEventListener('click', () => {
+          state.mascot = { type: 'preset', value: p.id };
+          saveState();
+          renderMascot();
+          openMascotModal();
+        });
+        grid.appendChild(btn);
+      });
+
+      document.getElementById('mascotUrlInput').value = state.mascot.type === 'custom' ? state.mascot.value : '';
+    }
+
+    function closeMascotModal() {
+      const modal = document.getElementById('mascotModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function applyTranslations() {
+      document.documentElement.lang = state.lang;
+      document.getElementById('langLabel').textContent = state.lang === 'vi' ? 'VI / EN' : 'EN / VI';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+
+      document.getElementById('newAlbumNameInput').placeholder = t('newAlbumPlaceholder');
+      document.getElementById('smartAiInput').placeholder = t('smartAiPlaceholder');
+      document.getElementById('mascotUrlInput').placeholder = t('mascotUrlPlaceholder');
+
+      populateAlbumSelects();
+      renderFlashcard();
+      renderPracticeMode();
+      renderAlbumManager();
+    }
+
+    function getAlbumDisplayName(album) {
+      if (album.nameKey) return t(album.nameKey);
+      return album.name;
+    }
+
+    function populateAlbumSelects() {
+      const mainSel = document.getElementById('albumSelect');
+      const manualSel = document.getElementById('manualAlbumSelect');
+      const aiSel = document.getElementById('smartAiAlbumSelect');
+
+      const prevMain = state.selectedAlbum;
+      mainSel.innerHTML = `<option value="all">${t('filterAll')} (${state.cards.length})</option>`;
+      manualSel.innerHTML = '';
+      aiSel.innerHTML = '';
+
+      state.albums.forEach((alb) => {
+        const count = state.cards.filter((c) => c.album === alb.id).length;
+        const label = getAlbumDisplayName(alb);
+
+        const optMain = document.createElement('option');
+        optMain.value = alb.id;
+        optMain.textContent = `${label} (${count})`;
+        mainSel.appendChild(optMain);
+
+        if (alb.id !== 'toeic_core') {
+          const optMan = document.createElement('option');
+          optMan.value = alb.id;
+          optMan.textContent = label;
+          manualSel.appendChild(optMan);
+
+          const optAi = document.createElement('option');
+          optAi.value = alb.id;
+          optAi.textContent = label;
+          aiSel.appendChild(optAi);
+        }
+      });
+
+      // Ensure there is always a non-TOEIC target album for new words/AI parser
+      let customAlbums = state.albums.filter((a) => a.id !== 'toeic_core');
+      if (!customAlbums.length) {
+        const defAlb = { id: 'album_new', name: `${t('albumCustomPrefix')} 1` };
+        state.albums.push(defAlb);
+        saveState();
+        populateAlbumSelects();
+        return;
+      }
+
+      mainSel.value = Array.from(mainSel.options).some((o) => o.value === prevMain) ? prevMain : 'all';
+    }
+
+    /**
+     * =========================================================================
+     * 5. FLASHCARD STUDY LOGIC & STATUS TRACKING
+     * =========================================================================
+     */
+    function getFilteredCards() {
+      return state.cards.filter((c) => {
+        const matchAlbum = state.selectedAlbum === 'all' || c.album === state.selectedAlbum;
+        const st = state.progress[c.id] || 'unlearned';
+        const matchStatus = state.statusFilter === 'all' || st === state.statusFilter;
+        return matchAlbum && matchStatus;
+      });
+    }
+
+    function updateStatusCounts() {
+      const baseCards = state.cards.filter((c) => state.selectedAlbum === 'all' || c.album === state.selectedAlbum);
+      let mastered = 0;
+      let review = 0;
+      let unlearned = 0;
+      baseCards.forEach((c) => {
+        const st = state.progress[c.id] || 'unlearned';
+        if (st === 'mastered') mastered++;
+        else if (st === 'review') review++;
+        else unlearned++;
+      });
+      document.getElementById('countMastered').textContent = mastered;
+      document.getElementById('countUnlearned').textContent = unlearned;
+      document.getElementById('countReview').textContent = review;
+    }
+
+    function renderFlashcard() {
+      updateStatusCounts();
+      const list = getFilteredCards();
+      const box = document.getElementById('flashcardBox');
+      const idxDisp = document.getElementById('cardIndexDisplay');
+
+      if (!list.length) {
+        idxDisp.textContent = '0 / 0';
+        document.getElementById('cardFrontWord').textContent = t('noCardsMsg');
+        document.getElementById('cardBackWord').textContent = '';
+        document.getElementById('cardMeaning').textContent = '';
+        document.getElementById('cardExampleEn').textContent = '';
+        document.getElementById('cardExampleVi').textContent = '';
+        document.getElementById('cardSynonyms').innerHTML = '';
+        document.getElementById('cardAntonyms').innerHTML = '';
+        document.getElementById('cardDeckBadge').textContent = '';
+        document.getElementById('cardStatusPill').textContent = '';
+        box.classList.remove('is-flipped');
+        return;
+      }
+
+      if (state.cardIndex >= list.length) state.cardIndex = 0;
+      if (state.cardIndex < 0) state.cardIndex = list.length - 1;
+
+      const card = list[state.cardIndex];
+      const albumObj = state.albums.find((a) => a.id === card.album);
+      const st = state.progress[card.id] || 'unlearned';
+
+      idxDisp.textContent = `${state.cardIndex + 1} / ${list.length}`;
+      document.getElementById('cardDeckBadge').textContent = albumObj ? getAlbumDisplayName(albumObj) : '';
+
+      const statusPill = document.getElementById('cardStatusPill');
+      if (st === 'mastered') {
+        statusPill.textContent = t('statusMastered');
+        statusPill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/60 dark:text-emerald-200';
+      } else if (st === 'review') {
+        statusPill.textContent = t('statusReview');
+        statusPill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200';
+      } else {
+        statusPill.textContent = t('statusUnlearned');
+        statusPill.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/60 dark:text-rose-200';
+      }
+
+      document.getElementById('cardFrontWord').textContent = card.en;
+      document.getElementById('cardBackWord').textContent = card.en;
+      document.getElementById('cardMeaning').textContent = card.vi;
+      document.getElementById('cardExampleEn').textContent = card.ex || '';
+      document.getElementById('cardExampleVi').textContent = card.exVi || '';
+
+      renderWordChips('cardSynonyms', card.syn);
+      renderWordChips('cardAntonyms', card.ant);
+
+      if (state.isFlipped) {
+        box.classList.add('is-flipped');
+      } else {
+        box.classList.remove('is-flipped');
+      }
+    }
+
+    function renderWordChips(containerId, items) {
+      const el = document.getElementById(containerId);
+      el.innerHTML = '';
+      if (!Array.isArray(items) || !items.length) {
+        el.innerHTML = `<span class="text-slate-400">${t('noneText')}</span>`;
+        return;
+      }
+      items.forEach((word) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/80 dark:bg-slate-800 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors';
+        chip.textContent = word;
+        chip.addEventListener('click', (e) => {
+          e.stopPropagation();
+          speakEnglish(word);
+        });
+        el.appendChild(chip);
+      });
+    }
+
+    function markCurrentCardStatus(status) {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const card = list[state.cardIndex];
+      state.progress[card.id] = status;
+      bumpStreak();
+      saveState();
+      renderFlashcard();
+    }
+
+    function stepCard(delta) {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      state.isFlipped = false;
+      state.cardIndex = (state.cardIndex + delta + list.length) % list.length;
+      saveState();
+      renderFlashcard();
+    }
+
+    function shuffleCards() {
+      const list = getFilteredCards();
+      if (list.length < 2) return;
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const aIdx = state.cards.findIndex((c) => c.id === list[i].id);
+        const bIdx = state.cards.findIndex((c) => c.id === list[j].id);
+        if (aIdx !== -1 && bIdx !== -1) {
+          const tmp = state.cards[aIdx];
+          state.cards[aIdx] = state.cards[bIdx];
+          state.cards[bIdx] = tmp;
+        }
+      }
+      state.cardIndex = 0;
+      state.isFlipped = false;
+      saveState();
+      renderFlashcard();
+      showToast(t('shuffleBtn'));
+    }
+
+    function deleteCurrentCard() {
+      const list = getFilteredCards();
+      if (!list.length) return;
+      const card = list[state.cardIndex];
+      state.cards = state.cards.filter((c) => c.id !== card.id);
+      delete state.progress[card.id];
+      state.isFlipped = false;
+      saveState();
+      populateAlbumSelects();
+      renderFlashcard();
+    }
+
+    /**
+     * =========================================================================
+     * 6. PRACTICE & TESTING MODES:
+     *    Listening (Nghe), Speaking (Nói), Writing (Viết),
+     *    Word Matching (Nối từ), Letter Assembly (Ghép chữ), Applied Quiz
+     * =========================================================================
+     */
+    const practiceState = {
+      currentCard: null,
+      options: [],
+      matchedIds: new Set(),
+      matchPairs: [],
+      selectedLeft: null,
+      selectedRight: null,
+      assembledLetters: [],
+      letterBank: [],
+      appliedQuestion: null,
+      answered: false
+    };
+
+    function getPracticePool() {
+      const pool = state.cards.filter((c) => state.selectedAlbum === 'all' || c.album === state.selectedAlbum);
+      return pool.length ? pool : state.cards;
+    }
+
+    function pickRandomCard(excludeId = null) {
+      const pool = getPracticePool();
+      const candidates = pool.length > 1 && excludeId ? pool.filter((c) => c.id !== excludeId) : pool;
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    function renderPracticeMode() {
+      document.querySelectorAll('.pmode-btn').forEach((btn) => {
+        const active = btn.getAttribute('data-pmode') === state.activePracticeMode;
+        btn.className = `pmode-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all ${
+          active
+            ? 'bg-indigo-600 text-white shadow'
+            : 'hover:bg-white/70 dark:hover:bg-slate-800/70 text-slate-700 dark:text-slate-300'
+        }`;
+      });
+
+      const stage = document.getElementById('practiceStage');
+      const mode = state.activePracticeMode;
+
+      if (mode === 'listening') {
+        setupListeningMode(stage);
+      } else if (mode === 'speaking') {
+        setupSpeakingMode(stage);
+      } else if (mode === 'writing') {
+        setupWritingMode(stage);
+      } else if (mode === 'matching') {
+        setupMatchingMode(stage);
+      } else if (mode === 'assembly') {
+        setupAssemblyMode(stage);
+      } else if (mode === 'applied') {
+        setupAppliedMode(stage);
+      }
+    }
+
+    // 6A. Listening Mode (Nghe): Audio prompt + 4 multiple choice options (keys 1-4)
+    function setupListeningMode(stage) {
+      const pool = getPracticePool();
+      const target = pickRandomCard(practiceState.currentCard?.id);
+      practiceState.currentCard = target;
+      practiceState.answered = false;
+
+      const distractors = shuffleArray(pool.filter((c) => c.id !== target.id)).slice(0, 3);
+      const choices = shuffleArray([target, ...distractors]);
+      practiceState.options = choices;
+
+      speakEnglish(target.en);
+
+      stage.innerHTML = `
+        <div class="flex flex-col items-center text-center space-y-6">
+          <button
+            id="listenPlayBtn"
+            type="button"
+            class="w-20 h-20 rounded-full bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white shadow-xl flex items-center justify-center transition-all"
+            aria-label="Listen"
+          >
+            <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+          </button>
+
+          <div id="listenChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full"></div>
+          <div id="practiceFeedback" class="text-sm font-bold min-h-[1.5rem]"></div>
+          <button id="practiceNextBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white">
+            ${t('nextQuestionBtn')}
+          </button>
+        </div>
+      `;
+
+      document.getElementById('listenPlayBtn').addEventListener('click', () => speakEnglish(target.en));
+      const listEl = document.getElementById('listenChoices');
+      choices.forEach((opt, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quiz-opt-btn p-4 rounded-2xl glass-elevated text-left font-bold text-sm sm:text-base hover:bg-white dark:hover:bg-slate-700 transition-all';
+        b.innerHTML = `<span class="text-indigo-600 dark:text-indigo-300 mr-2">[${idx + 1}]</span>${escapeHtml(opt.en)} <span class="block text-xs font-normal text-slate-500 dark:text-slate-400 mt-0.5">${escapeHtml(opt.vi)}</span>`;
+        b.addEventListener('click', () => handleChoiceAnswer(opt.id === target.id, target, b));
+        listEl.appendChild(b);
+      });
+
+      document.getElementById('practiceNextBtn').addEventListener('click', renderPracticeMode);
+    }
+
+    function handleChoiceAnswer(isCorrect, targetCard, clickedBtn) {
+      if (practiceState.answered) return;
+      practiceState.answered = true;
+      const fb = document.getElementById('practiceFeedback');
+      document.querySelectorAll('.quiz-opt-btn').forEach((btn) => {
+        btn.disabled = true;
+      });
+      if (isCorrect) {
+        clickedBtn.classList.add('ring-2', 'ring-emerald-500', 'bg-emerald-50/90', 'dark:bg-emerald-950/50');
+        fb.className = 'text-sm font-extrabold text-emerald-700 dark:text-emerald-300';
+        fb.textContent = `${t('correctMsg')} — ${targetCard.en} (${targetCard.vi})`;
+        bumpStreak();
+      } else {
+        clickedBtn.classList.add('ring-2', 'ring-rose-500', 'bg-rose-50/90', 'dark:bg-rose-950/50');
+        fb.className = 'text-sm font-extrabold text-rose-700 dark:text-rose-300';
+        fb.textContent = `${t('incorrectMsg')} — ${targetCard.en} (${targetCard.vi})`;
+      }
+    }
+
+    // 6B. Speaking Mode (Nói): Web Speech API recognition + speaker & self-check
+    function setupSpeakingMode(stage) {
+      const target = pickRandomCard(practiceState.currentCard?.id);
+      practiceState.currentCard = target;
+
+      stage.innerHTML = `
+        <div class="flex flex-col items-center text-center space-y-5">
+          <div class="text-2xl sm:text-3xl font-extrabold">${escapeHtml(target.en)}</div>
+          <div class="text-base font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(target.vi)}</div>
+
+          <div class="flex items-center gap-3">
+            <button
+              id="speakModelBtn"
+              type="button"
+              class="w-14 h-14 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white shadow flex items-center justify-center"
+              aria-label="Listen"
+            >
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+            </button>
+            <button
+              id="speakMicBtn"
+              type="button"
+              class="px-5 py-3.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow flex items-center gap-2"
+            >
+              <span>🎤</span>
+              <span>${t('speakStartBtn')}</span>
+            </button>
+          </div>
+
+          <div id="speakStatus" class="text-sm font-bold min-h-[1.5rem]"></div>
+
+          <button id="practiceNextBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white">
+            ${t('nextQuestionBtn')}
+          </button>
+        </div>
+      `;
+
+      document.getElementById('speakModelBtn').addEventListener('click', () => speakEnglish(target.en));
+      document.getElementById('speakMicBtn').addEventListener('click', () => {
+        const stEl = document.getElementById('speakStatus');
+        stEl.textContent = '...';
+        recognizeEnglishSpeech(target.en, (matched, heard, fallback) => {
+          if (matched) {
+            stEl.className = 'text-sm font-extrabold text-emerald-700 dark:text-emerald-300';
+            stEl.textContent = `${t('speakMatchedMsg')} (${heard || target.en})`;
+            bumpStreak();
+          } else if (fallback) {
+            speakEnglish(target.en);
+            stEl.className = 'text-sm font-bold text-indigo-700 dark:text-indigo-300';
+            stEl.textContent = `${t('speakFallbackMsg')}: ${target.en}`;
+          } else {
+            stEl.className = 'text-sm font-bold text-rose-700 dark:text-rose-300';
+            stEl.textContent = `${t('incorrectMsg')} (${heard || ''}) → ${target.en}`;
+          }
+        });
+      });
+      document.getElementById('practiceNextBtn').addEventListener('click', renderPracticeMode);
+    }
+
+    // 6C. Writing / Spelling Mode (Viết): Type English word/phrase from Vietnamese meaning + audio
+    function setupWritingMode(stage) {
+      const target = pickRandomCard(practiceState.currentCard?.id);
+      practiceState.currentCard = target;
+
+      stage.innerHTML = `
+        <div class="flex flex-col items-center text-center space-y-5 max-w-lg mx-auto">
+          <div class="text-xl sm:text-2xl font-extrabold">${escapeHtml(target.vi)}</div>
+          <button
+            id="writeHintAudioBtn"
+            type="button"
+            class="w-12 h-12 rounded-full glass-elevated hover:bg-white dark:hover:bg-slate-700 flex items-center justify-center"
+            aria-label="Listen"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+          </button>
+
+          <input
+            id="writingInput"
+            type="text"
+            autocomplete="off"
+            placeholder="${escapeAttr(t('typePlaceholder'))}"
+            class="w-full px-4 py-3 rounded-2xl text-base font-semibold glass-elevated focus:outline-none focus:ring-2 focus:ring-indigo-400 text-center"
+          />
+
+          <div class="flex items-center gap-3">
+            <button id="checkWritingBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white">
+              ${t('checkBtn')}
+            </button>
+            <button id="practiceNextBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold glass-elevated hover:bg-white dark:hover:bg-slate-700">
+              ${t('nextQuestionBtn')}
+            </button>
+          </div>
+
+          <div id="writingFeedback" class="text-sm font-bold min-h-[1.5rem]"></div>
+        </div>
+      `;
+
+      const input = document.getElementById('writingInput');
+      const fb = document.getElementById('writingFeedback');
+      document.getElementById('writeHintAudioBtn').addEventListener('click', () => speakEnglish(target.en));
+
+      const checkFn = () => {
+        const val = input.value.trim().toLowerCase();
+        const ans = target.en.trim().toLowerCase();
+        if (val === ans) {
+          fb.className = 'text-sm font-extrabold text-emerald-700 dark:text-emerald-300';
+          fb.textContent = `${t('correctMsg')} — ${target.en}`;
+          speakEnglish(target.en);
+          bumpStreak();
+        } else {
+          fb.className = 'text-sm font-extrabold text-rose-700 dark:text-rose-300';
+          fb.textContent = `${t('incorrectMsg')} → ${target.en}`;
+        }
+      };
+
+      document.getElementById('checkWritingBtn').addEventListener('click', checkFn);
+      input.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') checkFn();
+      });
+      document.getElementById('practiceNextBtn').addEventListener('click', renderPracticeMode);
+    }
+
+    // 6D. Word Matching Mode (Nối từ): Match 5 English terms with Vietnamese meanings
+    function setupMatchingMode(stage) {
+      const pool = shuffleArray(getPracticePool()).slice(0, 5);
+      practiceState.matchPairs = pool;
+      practiceState.matchedIds = new Set();
+      practiceState.selectedLeft = null;
+      practiceState.selectedRight = null;
+
+      const leftItems = shuffleArray(pool);
+      const rightItems = shuffleArray(pool);
+
+      stage.innerHTML = `
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div id="matchLeftCol" class="space-y-2.5"></div>
+            <div id="matchRightCol" class="space-y-2.5"></div>
+          </div>
+          <div class="flex items-center justify-between pt-2">
+            <span id="matchCounter" class="text-xs font-bold">0 / ${pool.length}</span>
+            <button id="practiceNextBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white">
+              ${t('shuffleBtn')}
+            </button>
+          </div>
+        </div>
+      `;
+
+      const leftCol = document.getElementById('matchLeftCol');
+      const rightCol = document.getElementById('matchRightCol');
+
+      leftItems.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.id = item.id;
+        btn.className = 'match-left-btn w-full p-3.5 rounded-2xl glass-elevated text-left font-bold text-sm hover:bg-white dark:hover:bg-slate-700 transition-all';
+        btn.textContent = item.en;
+        btn.addEventListener('click', () => {
+          if (practiceState.matchedIds.has(item.id)) return;
+          speakEnglish(item.en);
+          document.querySelectorAll('.match-left-btn').forEach((b) => b.classList.remove('ring-2', 'ring-indigo-500'));
+          btn.classList.add('ring-2', 'ring-indigo-500');
+          practiceState.selectedLeft = item.id;
+          evaluateMatch();
+        });
+        leftCol.appendChild(btn);
+      });
+
+      rightItems.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.id = item.id;
+        btn.className = 'match-right-btn w-full p-3.5 rounded-2xl glass-elevated text-left font-semibold text-sm hover:bg-white dark:hover:bg-slate-700 transition-all';
+        btn.textContent = item.vi;
+        btn.addEventListener('click', () => {
+          if (practiceState.matchedIds.has(item.id)) return;
+          document.querySelectorAll('.match-right-btn').forEach((b) => b.classList.remove('ring-2', 'ring-indigo-500'));
+          btn.classList.add('ring-2', 'ring-indigo-500');
+          practiceState.selectedRight = item.id;
+          evaluateMatch();
+        });
+        rightCol.appendChild(btn);
+      });
+
+      document.getElementById('practiceNextBtn').addEventListener('click', renderPracticeMode);
+    }
+
+    function evaluateMatch() {
+      const lId = practiceState.selectedLeft;
+      const rId = practiceState.selectedRight;
+      if (!lId || !rId) return;
+
+      const lBtn = document.querySelector(`.match-left-btn[data-id="${lId}"]`);
+      const rBtn = document.querySelector(`.match-right-btn[data-id="${rId}"]`);
+
+      if (lId === rId) {
+        practiceState.matchedIds.add(lId);
+        lBtn?.classList.remove('ring-2', 'ring-indigo-500');
+        rBtn?.classList.remove('ring-2', 'ring-indigo-500');
+        lBtn?.classList.add('bg-emerald-100/90', 'dark:bg-emerald-950/60', 'text-emerald-900', 'dark:text-emerald-200');
+        rBtn?.classList.add('bg-emerald-100/90', 'dark:bg-emerald-950/60', 'text-emerald-900', 'dark:text-emerald-200');
+        document.getElementById('matchCounter').textContent = `${practiceState.matchedIds.size} / ${practiceState.matchPairs.length}`;
+        bumpStreak();
+      } else {
+        lBtn?.classList.add('ring-2', 'ring-rose-500');
+        rBtn?.classList.add('ring-2', 'ring-rose-500');
+        setTimeout(() => {
+          lBtn?.classList.remove('ring-2', 'ring-rose-500', 'ring-indigo-500');
+          rBtn?.classList.remove('ring-2', 'ring-rose-500', 'ring-indigo-500');
+        }, 450);
+      }
+      practiceState.selectedLeft = null;
+      practiceState.selectedRight = null;
+    }
+
+    // 6E. Letter / Word Assembly Mode (Ghép chữ): Assemble word tokens/letters to form target
+    function setupAssemblyMode(stage) {
+      const target = pickRandomCard(practiceState.currentCard?.id);
+      practiceState.currentCard = target;
+
+      // Use word chunks for multi-word phrases, or characters for single words
+      const isPhrase = target.en.trim().includes(' ');
+      const pieces = isPhrase ? target.en.trim().split(/\s+/) : target.en.trim().split('');
+      const indexedPieces = pieces.map((val, idx) => ({ id: `${idx}_${val}`, val }));
+      practiceState.letterBank = shuffleArray(indexedPieces);
+      practiceState.assembledLetters = [];
+
+      stage.innerHTML = `
+        <div class="flex flex-col items-center text-center space-y-5">
+          <div class="text-lg sm:text-xl font-extrabold">${escapeHtml(target.vi)}</div>
+          <button id="assemblyAudioBtn" type="button" class="w-11 h-11 rounded-full glass-elevated flex items-center justify-center" aria-label="Listen">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+          </button>
+
+          <!-- Target drop zone -->
+          <div id="assembledZone" class="min-h-[60px] w-full p-3 rounded-2xl glass-elevated flex flex-wrap items-center justify-center gap-2 border-dashed border-2 border-indigo-300/70"></div>
+
+          <!-- Source tiles -->
+          <div id="letterBankZone" class="flex flex-wrap items-center justify-center gap-2"></div>
+
+          <div class="flex items-center gap-2.5">
+            <button id="checkAssemblyBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white">
+              ${t('checkBtn')}
+            </button>
+            <button id="resetAssemblyBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold glass-elevated">
+              ${t('assemblyResetBtn')}
+            </button>
+            <button id="practiceNextBtn" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold glass-elevated">
+              ${t('nextQuestionBtn')}
+            </button>
+          </div>
+
+          <div id="assemblyFeedback" class="text-sm font-bold min-h-[1.5rem]"></div>
+        </div>
+      `;
+
+      document.getElementById('assemblyAudioBtn').addEventListener('click', () => speakEnglish(target.en));
+
+      const redrawTiles = () => {
+        const zone = document.getElementById('assembledZone');
+        const bank = document.getElementById('letterBankZone');
+        zone.innerHTML = '';
+        bank.innerHTML = '';
+
+        practiceState.assembledLetters.forEach((tile, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'px-3.5 py-2 rounded-xl font-bold text-sm bg-indigo-600 text-white shadow';
+          b.textContent = tile.val;
+          b.addEventListener('click', () => {
+            practiceState.assembledLetters.splice(i, 1);
+            practiceState.letterBank.push(tile);
+            redrawTiles();
+          });
+          zone.appendChild(b);
+        });
+
+        practiceState.letterBank.forEach((tile, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'px-3.5 py-2 rounded-xl font-bold text-sm glass-elevated hover:bg-white dark:hover:bg-slate-700';
+          b.textContent = tile.val;
+          b.addEventListener('click', () => {
+            practiceState.letterBank.splice(i, 1);
+            practiceState.assembledLetters.push(tile);
+            redrawTiles();
+          });
+          bank.appendChild(b);
+        });
+      };
+
+      redrawTiles();
+
+      document.getElementById('checkAssemblyBtn').addEventListener('click', () => {
+        const joiner = isPhrase ? ' ' : '';
+        const built = practiceState.assembledLetters.map((x) => x.val).join(joiner).toLowerCase();
+        const expected = target.en.trim().toLowerCase();
+        const fb = document.getElementById('assemblyFeedback');
+        if (built === expected) {
+          fb.className = 'text-sm font-extrabold text-emerald-700 dark:text-emerald-300';
+          fb.textContent = `${t('correctMsg')} — ${target.en}`;
+          speakEnglish(target.en);
+          bumpStreak();
+        } else {
+          fb.className = 'text-sm font-extrabold text-rose-700 dark:text-rose-300';
+          fb.textContent = `${t('incorrectMsg')} → ${target.en}`;
+        }
+      });
+
+      document.getElementById('resetAssemblyBtn').addEventListener('click', () => {
+        practiceState.letterBank = shuffleArray([...practiceState.letterBank, ...practiceState.assembledLetters]);
+        practiceState.assembledLetters = [];
+        document.getElementById('assemblyFeedback').textContent = '';
+        redrawTiles();
+      });
+
+      document.getElementById('practiceNextBtn').addEventListener('click', renderPracticeMode);
+    }
+
+    // 6F. Applied Exercises Mode (Bài tập ứng dụng): Cloze sentences & Synonym/Antonym checks
+    function setupAppliedMode(stage) {
+      const pool = getPracticePool();
+      const withEx = pool.filter((c) => c.ex && c.ex.toLowerCase().includes(c.en.toLowerCase()));
+      const target = (withEx.length ? withEx : pool)[Math.floor(Math.random() * (withEx.length ? withEx.length : pool.length))];
+      practiceState.currentCard = target;
+      practiceState.answered = false;
+
+      const regex = new RegExp(escapeRegExp(target.en), 'i');
+      const clozeSentence = regex.test(target.ex) ? target.ex.replace(regex, '______') : `${target.vi} — ______`;
+
+      const distractors = shuffleArray(pool.filter((c) => c.id !== target.id)).slice(0, 3);
+      const choices = shuffleArray([target, ...distractors]);
+
+      stage.innerHTML = `
+        <div class="flex flex-col items-center text-center space-y-6">
+          <div class="text-lg sm:text-xl font-bold leading-relaxed">${escapeHtml(clozeSentence)}</div>
+          <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">${escapeHtml(target.vi)}</div>
+          <div id="appliedChoices" class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full"></div>
+          <div id="practiceFeedback" class="text-sm font-bold min-h-[1.5rem]"></div>
+          <button id="practiceNextBtn" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-700 text-white">
+            ${t('nextQuestionBtn')}
+          </button>
+        </div>
+      `;
+
+      const listEl = document.getElementById('appliedChoices');
+      choices.forEach((opt, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'quiz-opt-btn p-4 rounded-2xl glass-elevated text-left font-bold text-sm sm:text-base hover:bg-white dark:hover:bg-slate-700 transition-all';
+        b.innerHTML = `<span class="text-indigo-600 dark:text-indigo-300 mr-2">[${idx + 1}]</span>${escapeHtml(opt.en)}`;
+        b.addEventListener('click', () => {
+          handleChoiceAnswer(opt.id === target.id, target, b);
+          if (opt.id === target.id) speakEnglish(target.ex || target.en);
+        });
+        listEl.appendChild(b);
+      });
+
+      document.getElementById('practiceNextBtn').addEventListener('click', renderPracticeMode);
+    }
+
+    /**
+     * =========================================================================
+     * 7. ALBUMS, MANUAL VOCABULARY ENTRY & SMART AI TEXT PARSER
+     * =========================================================================
+     */
+    function renderAlbumManager() {
+      const container = document.getElementById('albumListContainer');
+      container.innerHTML = '';
+      state.albums.forEach((alb) => {
+        const count = state.cards.filter((c) => c.album === alb.id).length;
+        const row = document.createElement('div');
+        row.className = 'glass-elevated px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs sm:text-sm';
+        row.innerHTML = `
+          <button type="button" class="font-bold text-left truncate flex-1">${escapeHtml(getAlbumDisplayName(alb))} (${count})</button>
+          ${alb.id !== 'toeic_core' ? `<button type="button" class="del-alb-btn text-rose-600 font-bold px-2 py-1 rounded-lg hover:bg-rose-100/70" data-id="${alb.id}">✕</button>` : ''}
+        `;
+        row.querySelector('button').addEventListener('click', () => {
+          state.selectedAlbum = alb.id;
+          state.cardIndex = 0;
+          state.isFlipped = false;
+          switchTab('flashcards');
+        });
+        const delBtn = row.querySelector('.del-alb-btn');
+        if (delBtn) {
+          delBtn.addEventListener('click', () => {
+            state.cards = state.cards.filter((c) => c.album !== alb.id);
+            state.albums = state.albums.filter((a) => a.id !== alb.id);
+            if (state.selectedAlbum === alb.id) state.selectedAlbum = 'all';
+            saveState();
+            populateAlbumSelects();
+            renderAlbumManager();
+            renderFlashcard();
+          });
+        }
+        container.appendChild(row);
+      });
+    }
+
+    /**
+     * Rule-based Smart AI-style Text-to-Flashcard Parser:
+     * Parses lines like "Word - Meaning | syn: a, b | ant: c, d" or "Word: Meaning"
+     * and generates structured cards without touching pre-loaded TOEIC items.
+     */
+    function parseSmartTextToCards(rawText, targetAlbumId) {
+      const lines = rawText
+        .split(/\r?\n/)
+        .map((l) => l.trim())
+        .filter(Boolean);
+
+      const created = [];
+      lines.forEach((line, idx) => {
+        const cleanLine = line.replace(/^[-•*\d.)]+\s*/, '');
+        const parts = cleanLine.split('|');
+        const mainPart = parts[0] || '';
+        const metaPart = parts.slice(1).join(' ');
+
+        let en = '';
+        let vi = '';
+        if (mainPart.includes(' - ')) {
+          const [a, b] = mainPart.split(' - ');
+          en = a.trim();
+          vi = b.trim();
+        } else if (mainPart.includes(':')) {
+          const [a, b] = mainPart.split(':');
+          en = a.trim();
+          vi = b.trim();
+        } else if (mainPart.includes('–')) {
+          const [a, b] = mainPart.split('–');
+          en = a.trim();
+          vi = b.trim();
+        } else {
+          en = mainPart.trim();
+          vi = en;
+        }
+
+        if (!en) return;
+
+        const synMatch = metaPart.match(/syn(?:onyms?)?\s*:\s*([^|]+)/i);
+        const antMatch = metaPart.match(/ant(?:onyms?)?\s*:\s*([^|]+)/i);
+        const syn = synMatch ? synMatch[1].split(/[,;]/).map((s) => s.trim()).filter(Boolean) : [];
+        const ant = antMatch ? antMatch[1].split(/[,;]/).map((s) => s.trim()).filter(Boolean) : [];
+
+        created.push({
+          id: `custom_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`,
+          album: targetAlbumId,
+          en,
+          vi: vi || en,
+          ex: `Practice using "${en}" in a sentence.`,
+          exVi: `Thực hành sử dụng "${en}" trong câu.`,
+          syn,
+          ant
+        });
+      });
+
+      return created;
+    }
+
+    /**
+     * =========================================================================
+     * 8. TAB NAVIGATION & FULL KEYBOARD CONTROLS
+     * =========================================================================
+     */
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        const active = btn.getAttribute('data-tab') === tabName;
+        btn.className = `nav-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all ${
+          active
+            ? 'bg-indigo-600 text-white shadow'
+            : 'hover:bg-white/70 dark:hover:bg-slate-800/70'
+        }`;
+      });
+
+      document.getElementById('view-flashcards').classList.toggle('hidden', tabName !== 'flashcards');
+      document.getElementById('view-practice').classList.toggle('hidden', tabName !== 'practice');
+      document.getElementById('view-albums').classList.toggle('hidden', tabName !== 'albums');
+
+      if (tabName === 'flashcards') renderFlashcard();
+      if (tabName === 'practice') renderPracticeMode();
+      if (tabName === 'albums') renderAlbumManager();
+    }
+
+    function setupKeyboardShortcuts() {
+      document.addEventListener('keydown', (e) => {
+        const tag = (e.target && e.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        const key = e.key.toLowerCase();
+
+        // Flashcard view shortcuts: Arrows to flip/navigate, S/L to listen, 1/2/3 to mark status
+        if (state.activeTab === 'flashcards') {
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            stepCard(1);
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            stepCard(-1);
+          } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === ' ') {
+            e.preventDefault();
+            state.isFlipped = !state.isFlipped;
+            saveState();
+            renderFlashcard();
+          } else if (key === 's' || key === 'l') {
+            e.preventDefault();
+            const list = getFilteredCards();
+            if (list[state.cardIndex]) speakEnglish(list[state.cardIndex].en);
+          } else if (e.key === '1') {
+            markCurrentCardStatus('mastered');
+          } else if (e.key === '2') {
+            markCurrentCardStatus('unlearned');
+          } else if (e.key === '3') {
+            markCurrentCardStatus('review');
+          }
+        }
+
+        // Practice view shortcuts: 1-4 to pick choice, R to replay audio
+        if (state.activeTab === 'practice') {
+          if (key === 'r' || key === 's') {
+            if (practiceState.currentCard) speakEnglish(practiceState.currentCard.en);
+          } else if (['1', '2', '3', '4'].includes(e.key)) {
+            const idx = parseInt(e.key, 10) - 1;
+            const btns = document.querySelectorAll('#listenChoices .quiz-opt-btn, #appliedChoices .quiz-opt-btn');
+            if (btns[idx] && !btns[idx].disabled) btns[idx].click();
+          }
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 9. EVENT LISTENERS & INITIALIZATION
+     * =========================================================================
+     */
+    function bindEvents() {
+      // Theme toggle
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyThemeAndPastel();
+      });
+
+      // Custom color picker
+      document.getElementById('customColorInput').addEventListener('input', (e) => {
+        state.customColor = e.target.value;
+        saveState();
+        applyThemeAndPastel();
+      });
+
+      // EN / VI language switcher
+      document.getElementById('langToggleBtn').addEventListener('click', () => {
+        state.lang = state.lang === 'vi' ? 'en' : 'vi';
+        saveState();
+        applyTranslations();
+      });
+
+      // Mascot modal controls
+      document.getElementById('mascotTrigger').addEventListener('click', openMascotModal);
+      document.getElementById('closeMascotModalBtn').addEventListener('click', closeMascotModal);
+      document.getElementById('applyMascotUrlBtn').addEventListener('click', () => {
+        const url = document.getElementById('mascotUrlInput').value.trim();
+        if (url) {
+          state.mascot = { type: 'custom', value: url };
+          saveState();
+          renderMascot();
+          closeMascotModal();
+        }
+      });
+      document.getElementById('mascotFileInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          state.mascot = { type: 'custom', value: reader.result };
+          saveState();
+          renderMascot();
+          closeMascotModal();
+        };
+        reader.readAsDataURL(file);
+      });
+
+      // Main tabs
+      document.querySelectorAll('.nav-tab').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab')));
+      });
+
+      // Album & status filters
+      document.getElementById('albumSelect').addEventListener('change', (e) => {
+        state.selectedAlbum = e.target.value;
+        state.cardIndex = 0;
+        state.isFlipped = false;
+        saveState();
+        renderFlashcard();
+        if (state.activeTab === 'practice') renderPracticeMode();
+      });
+
+      document.getElementById('statusFilterSelect').addEventListener('change', (e) => {
+        state.statusFilter = e.target.value;
+        state.cardIndex = 0;
+        state.isFlipped = false;
+        saveState();
+        renderFlashcard();
+      });
+
+      // Flashcard flip & navigation
+      document.getElementById('flashcardBox').addEventListener('click', () => {
+        state.isFlipped = !state.isFlipped;
+        saveState();
+        renderFlashcard();
+      });
+      document.getElementById('flipCardBtn').addEventListener('click', () => {
+        state.isFlipped = !state.isFlipped;
+        saveState();
+        renderFlashcard();
+      });
+      document.getElementById('prevCardBtn').addEventListener('click', () => stepCard(-1));
+      document.getElementById('nextCardBtn').addEventListener('click', () => stepCard(1));
+      document.getElementById('shuffleCardsBtn').addEventListener('click', shuffleCards);
+      document.getElementById('deleteCurrentCardBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        deleteCurrentCard();
+      });
+
+      // Speaker buttons (icon only)
+      const triggerSpeak = (e) => {
+        e.stopPropagation();
+        const list = getFilteredCards();
+        if (list[state.cardIndex]) speakEnglish(list[state.cardIndex].en);
+      };
+      document.getElementById('speakFrontBtn').addEventListener('click', triggerSpeak);
+      document.getElementById('speakBackBtn').addEventListener('click', triggerSpeak);
+
+      // Mastery status buttons
+      document.getElementById('markMasteredBtn').addEventListener('click', () => markCurrentCardStatus('mastered'));
+      document.getElementById('markUnlearnedBtn').addEventListener('click', () => markCurrentCardStatus('unlearned'));
+      document.getElementById('markReviewBtn').addEventListener('click', () => markCurrentCardStatus('review'));
+
+      // Practice mode tabs
+      document.querySelectorAll('.pmode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activePracticeMode = btn.getAttribute('data-pmode');
+          saveState();
+          renderPracticeMode();
+        });
+      });
+
+      // Create new album
+      document.getElementById('createAlbumForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('newAlbumNameInput');
+        const name = input.value.trim();
+        if (!name) return;
+        const newAlb = { id: `alb_${Date.now()}`, name };
+        state.albums.push(newAlb);
+        saveState();
+        input.value = '';
+        populateAlbumSelects();
+        renderAlbumManager();
+        showToast(name);
+      });
+
+      // Manual vocabulary form
+      document.getElementById('manualVocabForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const en = document.getElementById('manualEn').value.trim();
+        const vi = document.getElementById('manualVi').value.trim();
+        if (!en || !vi) return;
+        const syn = document.getElementById('manualSyn').value.split(/[,;]/).map((s) => s.trim()).filter(Boolean);
+        const ant = document.getElementById('manualAnt').value.split(/[,;]/).map((s) => s.trim()).filter(Boolean);
+        const ex = document.getElementById('manualEx').value.trim() || `Example: ${en}.`;
+        const album = document.getElementById('manualAlbumSelect').value;
+
+        state.cards.unshift({
+          id: `man_${Date.now()}`,
+          album,
+          en,
+          vi,
+          ex,
+          exVi: vi,
+          syn,
+          ant
+        });
+        saveState();
+        e.target.reset();
+        populateAlbumSelects();
+        renderAlbumManager();
+        showToast(en);
+      });
+
+      // Smart AI text parser button
+      document.getElementById('smartAiGenerateBtn').addEventListener('click', () => {
+        const raw = document.getElementById('smartAiInput').value;
+        const targetAlb = document.getElementById('smartAiAlbumSelect').value;
+        const newCards = parseSmartTextToCards(raw, targetAlb);
+        if (!newCards.length) return;
+        state.cards.unshift(...newCards);
+        saveState();
+        document.getElementById('smartAiInput').value = '';
+        document.getElementById('smartAiFeedback').textContent = t('smartAiDone', { n: newCards.length });
+        populateAlbumSelects();
+        renderAlbumManager();
+      });
+    }
+
+    // Utility helpers
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/"/g, '&quot;');
+    }
+
+    function escapeRegExp(str) {
+      return String(str || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    // Boot application
+    window.addEventListener('DOMContentLoaded', () => {
+      bumpStreak();
+      applyThemeAndPastel();
+      applyTranslations();
+      switchTab(state.activeTab || 'flashcards');
+      setupKeyboardShortcuts();
+      bindEvents();
+    });
+  </script>
+</body>
+</html>
